@@ -121,9 +121,10 @@ object GoogleAuthHelper {
     if (explicit.isNotBlank()) return explicit
     val buildConfigId = BuildConfig.GOOGLE_WEB_CLIENT_ID.trim()
     if (buildConfigId.isNotBlank()) return buildConfigId
-    return runCatching { context.getString(R.string.default_web_client_id).trim() }
-      .getOrNull()
-      ?.takeIf { it.isNotBlank() }
+    return runCatching {
+      val resId = context.resources.getIdentifier("default_web_client_id", "string", context.packageName)
+      if (resId != 0) context.getString(resId).trim() else null
+    }.getOrNull()?.takeIf { it.isNotBlank() }
   }
 
   /**
