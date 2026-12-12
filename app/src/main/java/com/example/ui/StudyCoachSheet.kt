@@ -159,6 +159,9 @@ fun StudyCoachSheet(
 
   var inputText by remember { mutableStateOf("") }
   var isSending by remember { mutableStateOf(false) }
+  var streamingReplyText by remember { mutableStateOf<String?>(null) }
+  var coachErrorText by remember { mutableStateOf<String?>(null) }
+  var failedPrompt by remember { mutableStateOf<String?>(null) }
   var isSyncingCloud by remember { mutableStateOf(false) }
   var showClearConfirmDialog by remember { mutableStateOf(false) }
 
@@ -174,10 +177,11 @@ fun StudyCoachSheet(
     }
   }
 
-  // Keep scrolled to latest message
-  LaunchedEffect(displayedMessages.size) {
+  // Keep scrolled to latest message, streaming reply, or error banner
+  LaunchedEffect(displayedMessages.size, streamingReplyText, coachErrorText) {
+    val targetIndex = displayedMessages.lastIndex.coerceAtLeast(0)
     if (displayedMessages.isNotEmpty()) {
-      listState.animateScrollToItem(displayedMessages.size - 1)
+      listState.animateScrollToItem(targetIndex)
     }
   }
 
@@ -191,7 +195,7 @@ fun StudyCoachSheet(
     )
   }
 
-  val sendMessage: (String) -> Unit = { query ->
+  val sendMessage: (String, Boolean) -> Unit = { query, appendUserMessage ->
     val clean = query.trim()
     if (clean.isNotBlank() && !isSending) {
       val now = System.currentTimeMillis()
@@ -200,18 +204,27 @@ fun StudyCoachSheet(
         text = clean,
         timestamp = now,
       )
-      val historyBeforePrompt = persistedMessages.toList()
+      val historyBeforePrompt = if (appendUserMessage) {
+        persistedMessages.toList()
+      } else {
+        persistedMessages.dropLastWhile { it.sender == MessageSender.USER && it.text == clean }.toList()
+      }
 
-      inputText = ""
+      if (appendUserMessage) {
+        inputText = ""
+      }
+      coachErrorText = null
+      failedPrompt = null
+      streamingReplyText = null
       isSending = true
 
-      if (courseDao == null) {
+      if (appendUserMessage && courseDao == null) {
         fallbackMessages.add(userMsg)
       }
 
       coroutineScope.launch {
         try {
-          if (courseDao != null) {
+          if (appendUserMessage && courseDao != null) {
             withContext(Dispatchers.IO) {
               courseDao.insertCoachMessage(
                 CoachMessageEntity.fromChatMessage(
@@ -223,30 +236,31 @@ fun StudyCoachSheet(
             }
           }
 
-          // Persist and generate reply using process-wide scope so responses finish saving even if closed early
-          CloudSyncService.syncScope.launch {
-            if (courseDao != null && isCloudAccount) {
-              FirebaseFirestoreService.saveCoachMessageToCloudSuspend(userMsg, courseDao)
+          if (appendUserMessage) {
+            // Persist and generate reply using process-wide scope so responses finish saving even if closed early
+            CloudSyncService.syncScope.launch {
+              if (courseDao != null && isCloudAccount) {
+                FirebaseFirestoreService.saveCoachMessageToCloudSuspend(userMsg, courseDao)
+              }
             }
           }
 
-          val reply = try {
-            StudyCoachService.askCoach(
-              prompt = clean,
-              history = historyBeforePrompt,
-              courses = courses,
-            )
-          } catch (e: CancellationException) {
-            throw e
-          } catch (_: Exception) {
-            "I encountered an issue connecting right now. Please check your internet connection and try again in a moment!"
-          }
+          val reply = StudyCoachService.askCoach(
+            prompt = clean,
+            history = historyBeforePrompt,
+            courses = courses,
+            onPartialText = { partial ->
+              streamingReplyText = partial
+            },
+          )
 
           val coachMsg = ChatMessage(
             sender = MessageSender.COACH,
             text = reply,
             timestamp = System.currentTimeMillis().coerceAtLeast(userMsg.timestamp + 1L),
           )
+
+          streamingReplyText = null
 
           if (courseDao != null) {
             withContext(Dispatchers.IO) {
@@ -266,6 +280,10 @@ fun StudyCoachSheet(
           }
         } catch (e: CancellationException) {
           throw e
+        } catch (e: Exception) {
+          streamingReplyText = null
+          coachErrorText = StudyCoachService.formatCoachErrorMessage(e)
+          failedPrompt = clean
         } finally {
           isSending = false
         }
@@ -442,7 +460,7 @@ fun StudyCoachSheet(
               shape = RoundedCornerShape(16.dp),
               border = BorderStroke(1.dp, Color(0x4460A5FA)),
               modifier = Modifier.clickable(enabled = !isSending) {
-                sendMessage(prompt)
+                sendMessage(prompt, true)
               },
             ) {
               Text(
@@ -474,8 +492,20 @@ fun StudyCoachSheet(
             })
           }
 
-          if (isSending) {
-            item {
+          val activeStream = streamingReplyText
+          if (isSending && !activeStream.isNullOrBlank()) {
+            item(key = "streaming_reply") {
+              ChatBubble(
+                message = ChatMessage(
+                  id = "streaming_reply",
+                  sender = MessageSender.COACH,
+                  text = activeStream,
+                ),
+                onCopy = {},
+              )
+            }
+          } else if (isSending) {
+            item(key = "coach_loading") {
               Row(
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -491,6 +521,48 @@ fun StudyCoachSheet(
                   style = MaterialTheme.typography.labelSmall,
                   color = GlassTextSecondary,
                 )
+              }
+            }
+          }
+
+          val errText = coachErrorText
+          if (!isSending && !errText.isNullOrBlank()) {
+            item(key = "coach_error_card") {
+              Surface(
+                color = Color(0x2AEF4444),
+                shape = RoundedCornerShape(14.dp),
+                border = BorderStroke(1.dp, Color(0x66F87171)),
+                modifier = Modifier
+                  .fillMaxWidth()
+                  .testTag("coach_error_card"),
+              ) {
+                Column(
+                  modifier = Modifier.padding(12.dp),
+                  verticalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
+                  Text(
+                    text = errText,
+                    style = MaterialTheme.typography.bodySmall,
+                    color = Color(0xFFFCA5A5),
+                    lineHeight = 18.sp,
+                  )
+                  val retryPrompt = failedPrompt
+                  if (!retryPrompt.isNullOrBlank()) {
+                    Row(
+                      modifier = Modifier.fillMaxWidth(),
+                      horizontalArrangement = Arrangement.End,
+                    ) {
+                      Button(
+                        onClick = { sendMessage(retryPrompt, false) },
+                        colors = ButtonDefaults.buttonColors(containerColor = Color(0xFFEF4444)),
+                        contentPadding = PaddingValues(horizontal = 14.dp, vertical = 6.dp),
+                        modifier = Modifier.testTag("coach_retry_btn"),
+                      ) {
+                        Text("Retry", color = Color.White, style = MaterialTheme.typography.labelMedium)
+                      }
+                    }
+                  }
+                }
               }
             }
           }
@@ -526,7 +598,7 @@ fun StudyCoachSheet(
               singleLine = false,
               maxLines = 3,
               keyboardOptions = KeyboardOptions.Default.copy(imeAction = ImeAction.Send),
-              keyboardActions = KeyboardActions(onSend = { sendMessage(inputText) }),
+              keyboardActions = KeyboardActions(onSend = { sendMessage(inputText, true) }),
               colors = OutlinedTextFieldDefaults.colors(
                 focusedContainerColor = GlassSurface,
                 unfocusedContainerColor = GlassSurface,
@@ -538,7 +610,7 @@ fun StudyCoachSheet(
             )
 
             IconButton(
-              onClick = { sendMessage(inputText) },
+              onClick = { sendMessage(inputText, true) },
               enabled = inputText.isNotBlank() && !isSending,
               modifier = Modifier
                 .size(48.dp)
@@ -580,6 +652,9 @@ fun StudyCoachSheet(
             onClick = {
               showClearConfirmDialog = false
               fallbackMessages.clear()
+              streamingReplyText = null
+              coachErrorText = null
+              failedPrompt = null
               if (courseDao != null) {
                 coroutineScope.launch {
                   FirebaseFirestoreService.clearCoachChatWithCloud(accountKey, courseDao)

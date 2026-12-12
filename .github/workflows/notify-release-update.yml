@@ -122,6 +122,11 @@ jobs:
             exit 1
           fi
           echo "$DEBUG_KEYSTORE_BASE64" | tr -d '[:space:]' | base64 -d > debug.keystore
+          cp debug.keystore release-upload.jks
+          EXISTING_ALIAS="$(keytool -list -keystore release-upload.jks -storepass android 2>/dev/null | awk -F',' '/PrivateKeyEntry/{print $1; exit}' | xargs || true)"
+          if [ -n "$EXISTING_ALIAS" ] && [ "$EXISTING_ALIAS" != "upload" ]; then
+            keytool -changealias -keystore release-upload.jks -alias "$EXISTING_ALIAS" -destalias upload -storepass android -keypass android
+          fi
 
           if [ ! -f app/google-services.json ]; then
             if [ -n "$GOOGLE_SERVICES_JSON" ]; then
@@ -164,10 +169,14 @@ jobs:
         run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses >/dev/null 2>&1 || true
 
       - name: Build CourseHub APK
+        env:
+          KEYSTORE_PATH: ${{ github.workspace }}/release-upload.jks
+          STORE_PASSWORD: android
+          KEY_PASSWORD: android
         run: |
           chmod +x gradlew
-          ./gradlew :app:assembleDebug --no-daemon
-          cp app/build/outputs/apk/debug/app-debug.apk CourseHub.apk
+          ./gradlew :app:assembleRelease --no-daemon
+          cp app/build/outputs/apk/release/app-release.apk CourseHub.apk
 
       - name: Create or update GitHub Release with CourseHub.apk
         id: publish

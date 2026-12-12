@@ -56,4 +56,28 @@ class CoachChatPersistenceTest {
     assertTrue(unknownSenderEntity.isSyncedToCloud)
     assertEquals(MessageSender.COACH, unknownSenderEntity.toChatMessage().sender)
   }
+
+  @Test
+  fun formatCoachErrorMessage_surfacesAppCheckAndNetworkErrorsDistinctly() {
+    val appCheckErr = IllegalStateException("HTTP 403 App Check token is invalid")
+    val appCheckMsg = StudyCoachService.formatCoachErrorMessage(appCheckErr)
+    assertTrue(appCheckMsg.contains("403", ignoreCase = true))
+    assertTrue(appCheckMsg.contains("App verification", ignoreCase = true))
+
+    val networkErr = java.net.UnknownHostException("Unable to resolve host")
+    val networkMsg = StudyCoachService.formatCoachErrorMessage(networkErr)
+    assertTrue(networkMsg.contains("internet connection", ignoreCase = true))
+
+    val genericErr = IllegalStateException("Model not found in region")
+    val genericMsg = StudyCoachService.formatCoachErrorMessage(genericErr)
+    assertTrue(genericMsg.contains("Model not found in region"))
+  }
+
+  @Test
+  fun isTransientServerErrorMessage_onlyRetriesTransientErrors() {
+    assertTrue(StudyCoachService.isTransientServerErrorMessage("503 Service Unavailable"))
+    assertTrue(StudyCoachService.isTransientServerErrorMessage("429 Too Many Requests"))
+    assertFalse(StudyCoachService.isTransientServerErrorMessage("403 App Check attestation failed"))
+    assertFalse(StudyCoachService.isTransientServerErrorMessage("400 Invalid thinking level"))
+  }
 }
