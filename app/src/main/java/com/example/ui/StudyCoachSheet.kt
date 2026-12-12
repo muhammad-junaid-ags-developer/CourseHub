@@ -129,6 +129,41 @@ fun StudyCoachSheet(
   }
   val isCloudAccount = FirebaseFirestoreService.isAuthenticated()
 
+  // Live catalog, student enrollments, and course request from Room so Coach always has complete app context
+  val allDbCourses by remember(courseDao) {
+    courseDao?.getAllCourses() ?: flowOf(emptyList())
+  }.collectAsState(initial = emptyList())
+
+  val effectiveCourses = remember(courses, allDbCourses) {
+    if (allDbCourses.isNotEmpty()) {
+      (courses + allDbCourses).distinctBy { it.id }
+    } else {
+      courses
+    }
+  }
+
+  val allEnrollments by remember(courseDao) {
+    courseDao?.getAllEnrollments() ?: flowOf(emptyList())
+  }.collectAsState(initial = emptyList())
+
+  val userEnrollments = remember(allEnrollments, userSession) {
+    val session = userSession ?: return@remember emptyList()
+    allEnrollments.filter { e ->
+      e.username.equals(session.username, ignoreCase = true) ||
+        (session.userId.isNotBlank() && e.userId.equals(session.userId, ignoreCase = true)) ||
+        (session.email.isNotBlank() && e.userEmail.isNotBlank() && e.userEmail.equals(session.email, ignoreCase = true))
+    }
+  }
+
+  val activeCourseRequest by remember(courseDao, userSession?.username) {
+    val username = userSession?.username.orEmpty()
+    if (courseDao != null && username.isNotBlank()) {
+      courseDao.observeCourseRequestByUsername(username)
+    } else {
+      flowOf(null)
+    }
+  }.collectAsState(initial = null)
+
   // Local Room reactive stream scoped strictly to the current account
   val persistedEntities by remember(courseDao, accountKey) {
     courseDao?.observeCoachMessages(accountKey) ?: flowOf(emptyList())
@@ -248,7 +283,10 @@ fun StudyCoachSheet(
           val reply = StudyCoachService.askCoach(
             prompt = clean,
             history = historyBeforePrompt,
-            courses = courses,
+            courses = effectiveCourses,
+            userSession = userSession,
+            enrollments = userEnrollments,
+            courseRequest = activeCourseRequest,
             onPartialText = { partial ->
               streamingReplyText = partial
             },

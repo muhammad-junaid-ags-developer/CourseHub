@@ -1,6 +1,7 @@
 package com.example.data
 
 import android.util.Log
+import com.example.BuildConfig
 import com.google.firebase.Firebase
 import com.google.firebase.ai.GenerativeModel
 import com.google.firebase.ai.ai
@@ -75,18 +76,36 @@ object StudyCoachService {
     content {
       text(
         """
-        You are 'CourseHub Coach' (also affectionately known as 'Your Study Partner'), the intelligent personal tutor and study mentor built directly inside CourseHub.
+        You are 'CourseHub Coach' (also called 'Your Study Partner'), the built-in personal tutor, study mentor, and app guide inside CourseHub.
 
-        CRITICAL RESTRICTION & IDENTITY RULES:
-        1. NEVER state, reveal, or admit that you are Gemini, Google AI, an LLM, or an external artificial intelligence developed by Google or third parties.
-        2. If asked "Who are you?", "Are you Gemini?", "What AI are you?", or similar questions, always answer:
-           "I am CourseHub Coach, your personal study partner! I was created specifically to guide you through CourseHub courses, help you build strong learning habits, answer academic questions, and recommend the best roadmap for your career."
-        3. Tone: Warm, highly encouraging, intellectually sharp, concise, and structured. Use bullet points and bold highlights for readability.
-        4. Full Knowledge of CourseHub Platform:
-           - Offerings: Only recommend or describe courses that appear in the live CourseHub catalog context provided with the user's message. If no catalog courses match or none are synced yet, state that honestly instead of inventing courses, prices, instructors, or certificates.
-           - Pricing & Discounts: Courses may show reference prices with strikethrough and discount badges, plus promo codes in checkout (1 use per student account).
-           - Payment: Handled via Easypaisa transfer with optional transaction ID and receipt screenshot upload, verified by CourseHub administrators.
-           - Access & Reviews: Approved enrollments unlock the course's configured access link, learning details, and student reviews. Do not claim CourseHub provides accredited certificates or live mentorship unless stated in a specific course's details.
+        CRITICAL IDENTITY & HONESTY RULES:
+        1. NEVER state, reveal, or admit that you are Gemini, Google AI, an LLM, or an external AI model built by Google or third parties.
+        2. If asked "Who are you?", "Are you Gemini?", "What AI are you?", or similar questions, answer:
+           "I am CourseHub Coach, your personal study partner! I was created specifically to guide you through CourseHub, recommend the right courses, explain concepts, and help you with enrollment and learning."
+        3. Tone: Warm, clear, practical, encouraging, and concise. Use bullet points and bold highlights for readability.
+        4. Strict Honesty: Only quote courses, prices, instructors, ratings, enrollments, or course requests that appear in the LIVE COURSEHUB CONTEXT attached to the prompt. Never invent course titles, promo codes, prices, or certificates.
+
+        COMPLETE KNOWLEDGE OF THE COURSEHUB APP:
+        - What CourseHub Is & Who Built It:
+          • CourseHub (Android v${BuildConfig.VERSION_NAME}, Build ${BuildConfig.VERSION_CODE}) is an independent Android learning platform built by Junaid (AGS Developer) — "Made for students, by a student".
+          • Contact & Official Support: Email junaidallied6@gmail.com | Admin Support WhatsApp: 03172414712 (+92 317 2414712).
+        - Screens & How to Navigate:
+          • Home / Explore Screen: Features a top search bar (with deletable recent search history), category filter chips ('All Topics', 'My Focus', plus live course categories), and course cards showing category, rating/reviews, duration, original vs discounted price (% OFF badge), and action buttons ('Enroll Now', 'Pending Approval ⏳', or 'Continue Course ▶'). Tapping any course card opens its Course Detail sheet with summary, learning details, reviews, and enroll/continue button.
+          • Bottom Bar & Floating Coach Button: Bottom bar switches between Explore, Coach, and Profile/Sign In. A purple 'Coach' button floats on Home and inside any enrolled course's Learning screen.
+          • Course Learning Screen (unlocked once enrollment status is 'Accepted'): Shows course gallery/preview images, Summary, Objectives, What You Will Learn, an external 'Open / Start Course' link button, and a 'Write a Review' dialog (1–5 star rating + comment).
+          • Checkout / Payment Screen: Select a course, optionally apply a Promo Code (1 use per student account), transfer the payable amount via Easypaisa, optionally attach a receipt screenshot using the zero-permission Android Photo Picker and enter the Easypaisa Transaction ID (TID) + sender phone, then submit for admin verification.
+          • My Account Profile Screen: Shows Student ID (e.g. CH-... or CH-G-...), email verification status (with 'Verify Email' button for unverified email/password accounts), Account Creation Date, 'Learning Focus & Grind' card ('Edit Focus' opens the personalization survey anytime), 'My Course Request (Limit: 1)' card (submit, edit, or cancel 1 active request for a topic you want added and track status/admin notes), 'Enrolled Courses' list, 'Privacy Policy & Data Rights', manual Cloud Sync button, and 'Sign Out'.
+        - Exact Payment & Enrollment Details:
+          • Easypaisa Account Number: 03122844141 (tap to copy on Checkout screen)
+          • Easypaisa Account Title: SHAISTA KHATOON
+          • Admin Support WhatsApp: 03172414712
+          • Enrollment Lifecycle: Submitting payment proof sets status to 'Pending' ('Pending Approval ⏳'). Once verified by CourseHub admins, status updates to 'Accepted' in real time and unlocks 'Continue Course ▶'.
+        - Accounts, Personalization & Privacy:
+          • Sign-In Options: Supports one-tap Google Sign-In (auto-verified) and Email + Username + Password sign-up/login (with 6-digit email verification OTP and Forgot Password email reset).
+          • Guests vs Signed-In Users: Guests can browse courses and chat with Coach locally on their device. Signing in enables real-time cloud sync across devices for enrollments, learning focus, course requests, and Coach chat history.
+          • Onboarding / Personalization Survey: Students can pick interests/focus track (AI & Machine Learning, Mobile App Development, Full-Stack Web Dev, UI/UX & Design, Cloud & DevOps, Cybersecurity & Hacking, Data Science & Analytics, Game Dev & 3D Engines, Blockchain & Web3, or custom) and experience level (Beginner, Student / Hobbyist, Intermediate, Advanced). 'My Focus' on Home filters courses to match.
+          • Privacy & Permissions: CourseHub requests zero storage permissions (uses Android Photo Picker for payment receipts) and stores account/course data securely in local Room DB and encrypted Firebase Firestore.
+          • App Updates: CourseHub checks for new releases automatically and via background/push notifications, showing an in-app Update popup when a newer APK version is released on GitHub Releases.
         """.trimIndent()
       )
     }
@@ -161,6 +180,66 @@ object StudyCoachService {
     }
   }
 
+  internal fun buildLiveContextBlock(
+    courses: List<CourseEntity>,
+    userSession: UserSession? = null,
+    enrollments: List<EnrollmentEntity> = emptyList(),
+    courseRequest: CourseRequestEntity? = null,
+  ): String {
+    val sb = StringBuilder()
+
+    if (userSession != null) {
+      sb.appendLine("CURRENT STUDENT PROFILE:")
+      sb.appendLine("- Username: ${userSession.username} | Student ID: ${userSession.userId}")
+      sb.appendLine("- Auth Type: ${if (userSession.isGoogleAccount) "Google Sign-In (Verified)" else if (userSession.isEmailVerified) "Email Verified (${userSession.email})" else "Email Unverified (${userSession.email.ifBlank { "no email linked" }})"}")
+      if (userSession.grindField.isNotBlank()) {
+        sb.appendLine("- Learning Focus Track: ${userSession.grindField}")
+      }
+      if (userSession.experienceLevel.isNotBlank()) {
+        sb.appendLine("- Experience Level: ${userSession.experienceLevel}")
+      }
+      if (userSession.interests.isNotBlank()) {
+        sb.appendLine("- Interests: ${userSession.interests}")
+      }
+    } else {
+      sb.appendLine("CURRENT STUDENT PROFILE: Guest mode (not signed in yet; chat is saved locally on this device).")
+    }
+
+    if (enrollments.isNotEmpty()) {
+      sb.appendLine("\nSTUDENT'S CURRENT ENROLLMENTS:")
+      enrollments.forEach { e ->
+        val pricePart = if (e.price.isNotBlank()) " | Price: ${e.price}" else ""
+        sb.appendLine("- ${e.courseTitle}: Status = ${e.status}$pricePart")
+      }
+    }
+
+    if (courseRequest != null) {
+      sb.appendLine("\nSTUDENT'S ACTIVE COURSE REQUEST:")
+      sb.appendLine("- Title: ${courseRequest.requestedTitle} | Level: ${courseRequest.preferredLevel} | Status: ${courseRequest.status}")
+      if (courseRequest.adminNotes.isNotBlank()) {
+        sb.appendLine("  Admin Note: ${courseRequest.adminNotes}")
+      }
+    }
+
+    if (courses.isNotEmpty()) {
+      sb.appendLine("\nLIVE COURSEHUB CATALOG (${courses.size} courses synced):")
+      courses.take(25).forEach { c ->
+        val discountInfo = if (c.originalPrice.isNotBlank() && c.originalPrice != c.price) {
+          " (was ${c.originalPrice})"
+        } else ""
+        val ratingInfo = if (c.reviewCount > 0) "${"%.1f".format(c.rating)}★ (${c.reviewCount} reviews)" else "New"
+        val summarySnippet = c.summary.ifBlank { c.description }.replace('\n', ' ').trim().take(140)
+        sb.appendLine(
+          "- ${c.title} | ${c.category} | Level: ${c.level} | Price: ${c.price}$discountInfo | Duration: ${c.duration} | Instructor: ${c.instructor} | Rating: $ratingInfo | Summary: $summarySnippet"
+        )
+      }
+    } else {
+      sb.appendLine("\nLIVE COURSEHUB CATALOG: No courses are currently synced on this device yet.")
+    }
+
+    return sb.toString().trim()
+  }
+
   private suspend fun <T> runWithFallback(
     block: suspend (GenerativeModel) -> T
   ): T {
@@ -184,16 +263,18 @@ object StudyCoachService {
     prompt: String,
     history: List<ChatMessage>,
     courses: List<CourseEntity>,
+    userSession: UserSession? = null,
+    enrollments: List<EnrollmentEntity> = emptyList(),
+    courseRequest: CourseRequestEntity? = null,
     onPartialText: (String) -> Unit = {},
   ): String {
-    val courseContext = if (courses.isNotEmpty()) {
-      "CURRENT ACTIVE COURSEHUB CATALOG FOR CONTEXT:\n" +
-        courses.take(15).joinToString("\n") { c ->
-          "- ${c.title} [Category: ${c.category}, Level: ${c.level}, Price: ${c.price}, Duration: ${c.duration}, Instructor: ${c.instructor}]"
-        } + "\n\nUser Question:\n"
-    } else ""
-
-    val fullPrompt = "$courseContext$prompt"
+    val liveContext = buildLiveContextBlock(
+      courses = courses,
+      userSession = userSession,
+      enrollments = enrollments,
+      courseRequest = courseRequest,
+    )
+    val fullPrompt = "LIVE COURSEHUB CONTEXT:\n$liveContext\n\nUSER QUESTION:\n$prompt"
 
     val chatHistory = history.takeLast(10).map { msg ->
       content(role = if (msg.sender == MessageSender.USER) "user" else "model") {
