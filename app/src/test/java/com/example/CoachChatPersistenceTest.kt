@@ -60,11 +60,17 @@ class CoachChatPersistenceTest {
   @Test
   fun formatCoachErrorMessage_surfacesAppCheckAndNetworkErrorsDistinctly() {
     val appCheckErr = IllegalStateException("HTTP 403 App Check token is invalid")
+    assertTrue(StudyCoachService.isAppCheckFailure(appCheckErr))
     val appCheckMsg = StudyCoachService.formatCoachErrorMessage(appCheckErr)
     assertTrue(appCheckMsg.contains("403", ignoreCase = true))
     assertTrue(appCheckMsg.contains("App verification", ignoreCase = true))
 
+    val diagErr = StudyCoachService.AppCheckDiagnosticException("reCAPTCHA site key mismatch")
+    val diagMsg = StudyCoachService.formatCoachErrorMessage(diagErr)
+    assertTrue(diagMsg.contains("reCAPTCHA site key mismatch"))
+
     val networkErr = java.net.UnknownHostException("Unable to resolve host")
+    assertFalse(StudyCoachService.isAppCheckFailure(networkErr))
     val networkMsg = StudyCoachService.formatCoachErrorMessage(networkErr)
     assertTrue(networkMsg.contains("internet connection", ignoreCase = true))
 

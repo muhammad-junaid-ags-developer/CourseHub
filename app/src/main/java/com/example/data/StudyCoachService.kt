@@ -2,7 +2,9 @@ package com.example.data
 
 import android.util.Log
 import com.example.BuildConfig
+import com.google.android.gms.tasks.Task
 import com.google.firebase.Firebase
+import com.google.firebase.FirebaseApp
 import com.google.firebase.ai.GenerativeModel
 import com.google.firebase.ai.ai
 import com.google.firebase.ai.type.QuotaExceededException
@@ -12,16 +14,21 @@ import com.google.firebase.ai.type.ThinkingLevel
 import com.google.firebase.ai.type.content
 import com.google.firebase.ai.type.generationConfig
 import com.google.firebase.ai.type.thinkingConfig
+import com.google.firebase.appcheck.FirebaseAppCheck
 import com.google.firebase.auth.auth
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.TimeoutCancellationException
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
+import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlinx.coroutines.withTimeout
+import kotlinx.coroutines.withTimeoutOrNull
 import java.net.ConnectException
 import java.net.SocketTimeoutException
 import java.net.UnknownHostException
 import java.util.UUID
+import kotlin.coroutines.resume
+import kotlin.coroutines.resumeWithException
 
 enum class MessageSender {
   USER, COACH
@@ -149,7 +156,61 @@ object StudyCoachService {
     return false
   }
 
+  internal class AppCheckDiagnosticException(
+    message: String,
+    cause: Throwable? = null,
+  ) : IllegalStateException(message, cause)
+
+  internal fun isAppCheckFailure(e: Throwable): Boolean {
+    val msg = e.localizedMessage.orEmpty().ifBlank { e.message.orEmpty() }.lowercase()
+    return "app check" in msg || Regex("\\b403\\b").containsMatchIn(msg) || "attestation" in msg
+  }
+
+  private suspend fun <T> awaitTask(task: Task<T>): T =
+    suspendCancellableCoroutine { cont ->
+      task.addOnSuccessListener { result ->
+        if (cont.isActive) cont.resume(result)
+      }.addOnFailureListener { err ->
+        if (cont.isActive) cont.resumeWithException(err)
+      }.addOnCanceledListener {
+        cont.cancel()
+      }
+    }
+
+  private suspend fun fetchReleaseAppCheckErrorDetail(forceRefresh: Boolean): String? {
+    if (BuildConfig.DEBUG) return null
+    val appCheck = runCatching {
+      FirebaseApp.getInstance()
+      FirebaseAppCheck.getInstance()
+    }.getOrNull() ?: return null
+
+    if (!com.example.util.isAppCheckProviderConfigured()) {
+      return "App Check provider was not initialized."
+    }
+
+    return try {
+      val token = withTimeoutOrNull(18_000L) {
+        awaitTask(appCheck.getAppCheckToken(forceRefresh))
+      }
+      if (token == null) {
+        "Timed out waiting for reCAPTCHA App Check verification."
+      } else {
+        null
+      }
+    } catch (e: CancellationException) {
+      throw e
+    } catch (e: Exception) {
+      Log.w(TAG, "App Check token diagnostic check failed (forceRefresh=$forceRefresh): ${e.message}", e)
+      val causeMsg = e.cause?.localizedMessage?.trim()?.takeIf { it.isNotBlank() && it != e.localizedMessage }
+      val baseMsg = e.localizedMessage?.trim().orEmpty().ifBlank { e::class.simpleName ?: "Unknown error" }
+      if (causeMsg != null) "$baseMsg ($causeMsg)" else baseMsg
+    }
+  }
+
   internal fun formatCoachErrorMessage(e: Throwable): String {
+    if (e is AppCheckDiagnosticException) {
+      return "App verification check failed (${e.message}). Please check your internet connection and tap Retry."
+    }
     if (e is TimeoutCancellationException || e is RequestTimeoutException) {
       return "CourseHub Coach timed out while waiting for a response. Please tap Retry."
     }
@@ -282,6 +343,8 @@ object StudyCoachService {
       }
     }
 
+    val prewarmFailureDetail = fetchReleaseAppCheckErrorDetail(forceRefresh = false)
+
     try {
       val reply = runWithFallback { model ->
         val chat = model.startChat(history = chatHistory)
@@ -302,6 +365,13 @@ object StudyCoachService {
       throw e
     } catch (e: Exception) {
       Log.e(TAG, "askCoach failed: ${e.message}", e)
+      if (isAppCheckFailure(e)) {
+        val diagnosticDetail = prewarmFailureDetail
+          ?: fetchReleaseAppCheckErrorDetail(forceRefresh = true)
+        if (!diagnosticDetail.isNullOrBlank()) {
+          throw AppCheckDiagnosticException(diagnosticDetail, e)
+        }
+      }
       throw e
     }
   }
