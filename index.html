@@ -1,0 +1,3180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CourseHub — Master High-Income Digital Skills | Free Android App</title>
+  <meta name="description" content="Official website of CourseHub by Junaid AGS Developer. Free Android app to learn Programming, Web Development, UI/UX Design, and Freelancing with verified courses and certificates.">
+  <meta name="keywords" content="CourseHub, CourseHub APK, CourseHub Android, Junaid AGS Developer, Junaid AGS Developer CourseHub, download CourseHub APK, free online courses android, learn coding free app, CourseHub official">
+  <meta name="author" content="Junaid AGS Developer">
+  <meta name="google-site-verification" content="8dAl1bXyrD1BYC-tU8g_v_ggZkdygJPhg9bAolykdHM" />
+  <link rel="canonical" href="https://coursehub-ags.pages.dev/" />
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+
+  <!-- Open Graph / Social Sharing -->
+  <meta property="og:locale" content="en_US">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="CourseHub">
+  <meta property="og:url" content="https://coursehub-ags.pages.dev/">
+  <meta property="og:title" content="CourseHub — Master High-Income Digital Skills | Free Android App">
+  <meta property="og:description" content="Official website of CourseHub. Download the verified Android APK for free. Learn Kotlin, Web Development, UI/UX, and Freelancing.">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="CourseHub — Master High-Income Digital Skills">
+  <meta name="twitter:description" content="Download CourseHub for Android. High-income skills courses, structured roadmaps, and free verified learning.">
+
+  <!-- JSON-LD Structured Data: SoftwareApplication & WebSite Schema -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://coursehub-ags.pages.dev/#website",
+        "url": "https://coursehub-ags.pages.dev/",
+        "name": "CourseHub",
+        "description": "Master Tomorrow's Skills Today with CourseHub Android App",
+        "publisher": {
+          "@type": "Person",
+          "name": "Junaid AGS Developer",
+          "url": "https://github.com/muhammad-junaid-ags-developer"
+        }
+      },
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://coursehub-ags.pages.dev/#software",
+        "name": "CourseHub",
+        "operatingSystem": "Android",
+        "applicationCategory": "EducationalApplication",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "aggregateRating": {
+          "@type": "AggregateRating",
+          "ratingValue": "4.9",
+          "ratingCount": "128"
+        },
+        "downloadUrl": "https://github.com/muhammad-junaid-ags-developer/CourseHub/releases/latest/download/CourseHub.apk",
+        "softwareVersion": "1.0.2",
+        "fileSize": "31.9MB",
+        "author": {
+          "@type": "Person",
+          "name": "Junaid AGS Developer",
+          "url": "https://github.com/muhammad-junaid-ags-developer"
+        }
+      }
+    ]
+  }
+  </script>
+
+  <!-- Favicon (Inline SVG Data URI - Zero External Dependency) -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2225%22 fill=%22%230284c7%22/><text y=%2268%22 x=%2225%22 font-size=%2260%22 fill=%22white%22>⚡</text></svg>">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg-dark: #07090e;
+      --bg-surface: #0b0f19;
+      --bg-card: rgba(14, 20, 32, 0.75);
+      --bg-card-hover: rgba(22, 30, 48, 0.85);
+      --primary: #0284c7;
+      --primary-glow: #38bdf8;
+      --accent: #6366f1;
+      --accent-green: #10b981;
+      --accent-amber: #f59e0b;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --text-subtle: #64748b;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-highlight: rgba(56, 189, 248, 0.35);
+      --font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+
+    html {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      min-height: 100%;
+    }
+
+    *, *::before, *::after {
+      box-sizing: inherit;
+      font-family: var(--font-family);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      min-height: 100%;
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      line-height: 1.6;
+      position: relative;
+    }
+
+    /* Ambient Cursor Glow Spotlight */
+    .cursor-spotlight {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 700px;
+      height: 700px;
+      background: radial-gradient(circle, rgba(56, 189, 248, 0.12) 0%, rgba(99, 102, 241, 0.05) 45%, transparent 70%);
+      border-radius: 50%;
+      pointer-events: none;
+      transform: translate(-50%, -50%);
+      z-index: 0;
+      transition: width 0.3s, height 0.3s;
+      filter: blur(40px);
+      will-change: transform;
+    }
+
+    /* Background Ambient Gradients */
+    .ambient-bg-layer {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 1500px;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .bg-grid {
+      position: absolute;
+      inset: 0;
+      background-image: 
+        linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+      background-size: 64px 64px;
+      pointer-events: none;
+      mask-image: radial-gradient(ellipse at 50% 20%, #000 30%, transparent 80%);
+      -webkit-mask-image: radial-gradient(ellipse at 50% 20%, #000 30%, transparent 80%);
+      z-index: 0;
+    }
+
+    .ambient-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(100px);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .orb-1 {
+      top: -120px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 650px;
+      height: 650px;
+      background: radial-gradient(circle, rgba(2, 132, 199, 0.28) 0%, rgba(99, 102, 241, 0.12) 60%, transparent 80%);
+    }
+
+    .orb-2 {
+      top: 1000px;
+      right: 0;
+      max-width: 90vw;
+      width: 500px;
+      height: 500px;
+      background: radial-gradient(circle, rgba(16, 185, 129, 0.15) 0%, transparent 70%);
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0 24px;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Navbar */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 76px;
+      background: rgba(7, 9, 14, 0.8);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+      z-index: 100;
+      display: flex;
+      align-items: center;
+    }
+
+    .nav-container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--text-main);
+    }
+
+    .logo-badge-icon {
+      width: 42px;
+      height: 42px;
+      background: linear-gradient(135deg, #0284c7 0%, #6366f1 100%);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 25px rgba(2, 132, 199, 0.4);
+    }
+
+    .logo-badge-icon svg {
+      width: 24px;
+      height: 24px;
+      fill: #ffffff;
+    }
+
+    .logo-title {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+    }
+
+    .logo-tag {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--primary-glow);
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-left: 6px;
+    }
+
+    .nav-right-actions {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .nav-link {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+      transition: color 0.2s;
+    }
+
+    .nav-link:hover {
+      color: var(--text-main);
+    }
+
+    .nav-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);
+      color: white;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 700;
+      padding: 10px 20px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      box-shadow: 0 4px 18px rgba(2, 132, 199, 0.35);
+      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+      cursor: pointer;
+    }
+
+    .nav-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(2, 132, 199, 0.55);
+      background: linear-gradient(135deg, #0369a1 0%, #0284c7 100%);
+    }
+
+    /* Hero Section */
+    .hero {
+      padding-top: 150px;
+      padding-bottom: 70px;
+      text-align: center;
+      position: relative;
+    }
+
+    .pill-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 18px;
+      background: rgba(2, 132, 199, 0.1);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--primary-glow);
+      margin-bottom: 24px;
+      backdrop-filter: blur(10px);
+      animation: floatBadge 4s ease-in-out infinite;
+    }
+
+    @keyframes floatBadge {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-4px); }
+    }
+
+    .live-dot {
+      width: 8px;
+      height: 8px;
+      background: var(--accent-green);
+      border-radius: 50%;
+      box-shadow: 0 0 10px var(--accent-green);
+      display: inline-block;
+      animation: pulseGreen 2s infinite;
+    }
+
+    @keyframes pulseGreen {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(0.85); }
+    }
+
+    .hero-title {
+      font-size: clamp(38px, 6vw, 68px);
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -1.5px;
+      max-width: 950px;
+      margin: 0 auto 20px;
+    }
+
+    .gradient-text {
+      background: linear-gradient(135deg, #ffffff 20%, #38bdf8 65%, #818cf8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-subtitle {
+      font-size: clamp(16px, 2.2vw, 20px);
+      color: var(--text-muted);
+      max-width: 720px;
+      margin: 0 auto 36px;
+      line-height: 1.6;
+    }
+
+    .cta-cluster {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      margin-bottom: 36px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      background: linear-gradient(135deg, #0284c7 0%, #2563eb 100%);
+      color: white;
+      text-decoration: none;
+      font-size: 17px;
+      font-weight: 700;
+      padding: 16px 36px;
+      border-radius: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      box-shadow: 0 10px 30px rgba(2, 132, 199, 0.45);
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .btn-primary::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle, rgba(255,255,255,0.2) 0%, transparent 60%);
+      opacity: 0;
+      transition: opacity 0.3s;
+      pointer-events: none;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-3px) scale(1.02);
+      box-shadow: 0 16px 40px rgba(2, 132, 199, 0.65);
+    }
+
+    .btn-primary:hover::before {
+      opacity: 1;
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background: rgba(15, 23, 42, 0.8);
+      color: var(--text-main);
+      text-decoration: none;
+      font-size: 16px;
+      font-weight: 600;
+      padding: 16px 30px;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      backdrop-filter: blur(10px);
+      transition: all 0.25s;
+      cursor: pointer;
+    }
+
+    .btn-secondary:hover {
+      background: rgba(30, 41, 59, 0.9);
+      border-color: var(--border-highlight);
+      transform: translateY(-2px);
+    }
+
+    .trust-badges {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+      color: var(--text-subtle);
+      font-size: 13px;
+      font-weight: 500;
+      margin-bottom: 50px;
+    }
+
+    .trust-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .trust-icon {
+      color: var(--accent-green);
+      font-weight: 800;
+    }
+
+    /* ==========================================================================
+       MINIMALIST & OPTIMIZED SCROLLYTELLING SHOWCASE
+       ========================================================================== */
+    .scrolly-section-wrapper {
+      position: relative;
+      display: block;
+      width: 100%;
+      height: 320vh; /* Smooth, natural runway for 3 product chapters */
+      background: radial-gradient(ellipse at 50% 30%, #0c1426 0%, #07090e 70%);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      overflow: visible !important;
+      box-sizing: border-box;
+    }
+
+    .scrolly-sticky-viewport {
+      position: -webkit-sticky;
+      position: sticky;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100vh;
+      height: 100dvh;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 20;
+      box-sizing: border-box;
+      padding-top: 72px; /* Clearance for fixed top navbar */
+      padding-bottom: 20px;
+    }
+
+    .scrolly-layout {
+      width: 100%;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 24px;
+      display: grid;
+      grid-template-columns: 1.15fr 320px;
+      align-items: center;
+      gap: 56px;
+      box-sizing: border-box;
+    }
+
+    /* Left Narrative Column */
+    .scrolly-narrative {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .scrolly-badge-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(2, 132, 199, 0.15);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: #38bdf8;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      width: fit-content;
+    }
+
+    .scrolly-headline {
+      font-size: clamp(26px, 3.2vw, 38px);
+      font-weight: 800;
+      line-height: 1.2;
+      color: #ffffff;
+      margin: 0;
+      letter-spacing: -0.5px;
+    }
+
+    .scrolly-desc {
+      font-size: 15px;
+      line-height: 1.6;
+      color: var(--text-muted);
+      margin: 0;
+      max-width: 500px;
+    }
+
+    /* 3 Step Cards on Desktop */
+    .scrolly-steps-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 6px;
+    }
+
+    .scrolly-step-card {
+      background: rgba(14, 20, 32, 0.5);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 14px;
+      padding: 14px 18px;
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      cursor: pointer;
+      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+      position: relative;
+    }
+
+    .scrolly-step-card:hover {
+      background: rgba(14, 20, 32, 0.85);
+      border-color: rgba(56, 189, 248, 0.3);
+    }
+
+    .scrolly-step-card.active {
+      background: rgba(2, 132, 199, 0.14);
+      border-color: #38bdf8;
+      box-shadow: 0 4px 20px rgba(56, 189, 248, 0.18);
+      transform: translateX(6px);
+    }
+
+    .step-number {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--text-subtle);
+      background: rgba(255, 255, 255, 0.05);
+      padding: 4px 8px;
+      border-radius: 6px;
+      transition: color 0.25s, background 0.25s;
+    }
+
+    .scrolly-step-card.active .step-number {
+      color: #38bdf8;
+      background: rgba(56, 189, 248, 0.2);
+    }
+
+    .step-content {
+      flex: 1;
+    }
+
+    .step-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 3px;
+      transition: color 0.25s;
+    }
+
+    .scrolly-step-card.active .step-title {
+      color: #ffffff;
+    }
+
+    .step-detail {
+      font-size: 12px;
+      line-height: 1.4;
+      color: var(--text-subtle);
+    }
+
+    .scrolly-step-card.active .step-detail {
+      color: var(--text-muted);
+    }
+
+    /* Right Phone Column */
+    .scrolly-stage {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      perspective: 1200px;
+    }
+
+    .minimal-phone {
+      width: 290px;
+      height: 560px;
+      max-height: calc(100vh - 120px);
+      background: #090d16;
+      border: 8px solid #1e293b;
+      border-radius: 40px;
+      box-shadow: 0 20px 50px -10px rgba(0, 0, 0, 0.9), 0 0 35px rgba(56, 189, 248, 0.15);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-sizing: border-box;
+      transform: rotateY(-6deg) rotateX(3deg);
+      transition: transform 0.25s ease-out;
+    }
+
+    .minimal-phone:hover {
+      transform: rotateY(0deg) rotateX(0deg);
+    }
+
+    /* Phone Dynamic Island / Camera Notch */
+    .phone-notch {
+      width: 76px;
+      height: 16px;
+      background: #000000;
+      border-radius: 999px;
+      margin: 8px auto 6px;
+      z-index: 20;
+      flex-shrink: 0;
+    }
+
+    /* Screen Container */
+    .phone-screens-wrapper {
+      position: relative;
+      flex: 1;
+      width: 100%;
+      overflow: hidden;
+      background: #07090e;
+    }
+
+    .phone-screen {
+      position: absolute;
+      inset: 0;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.35s ease, transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+      pointer-events: none;
+      box-sizing: border-box;
+    }
+
+    .phone-screen.active {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+
+    /* Mini Mockup UI Styling */
+    .mock-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 11px;
+    }
+
+    .mock-brand {
+      font-weight: 800;
+      color: #38bdf8;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .mock-avatar {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #0284c7;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10px;
+      font-weight: 800;
+      color: #fff;
+    }
+
+    .mock-card {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 12px;
+      padding: 12px;
+    }
+
+    .mock-card-highlight {
+      background: rgba(2, 132, 199, 0.08);
+      border-color: rgba(56, 189, 248, 0.25);
+    }
+
+    .mock-badge {
+      display: inline-block;
+      font-size: 9px;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 4px;
+      letter-spacing: 0.5px;
+    }
+
+    .mock-badge-blue {
+      background: rgba(56, 189, 248, 0.2);
+      color: #38bdf8;
+    }
+
+    .mock-badge-green {
+      background: rgba(16, 185, 129, 0.2);
+      color: #34d399;
+    }
+
+    .mock-progress-bar {
+      height: 4px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 99px;
+      overflow: hidden;
+      margin-top: 6px;
+    }
+
+    .mock-progress-fill {
+      height: 100%;
+      border-radius: 99px;
+      background: linear-gradient(90deg, #0284c7, #38bdf8);
+    }
+
+    .mock-action-btn {
+      background: linear-gradient(135deg, #0284c7 0%, #2563eb 100%);
+      color: #ffffff;
+      border: none;
+      border-radius: 10px;
+      padding: 10px;
+      font-size: 12px;
+      font-weight: 800;
+      text-align: center;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      text-decoration: none;
+    }
+
+    /* Video Player inside Screen 2 */
+    .mock-video-box {
+      background: #000;
+      border: 1px solid rgba(56, 189, 248, 0.2);
+      border-radius: 10px;
+      padding: 14px 10px;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .mock-play-circle {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: rgba(56, 189, 248, 0.9);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 16px rgba(56, 189, 248, 0.5);
+    }
+
+    .mock-video-scrubber {
+      width: 100%;
+      height: 3px;
+      background: rgba(255, 255, 255, 0.2);
+      border-radius: 2px;
+      position: relative;
+    }
+
+    .mock-video-fill {
+      width: 58%;
+      height: 100%;
+      background: #38bdf8;
+      border-radius: 2px;
+    }
+
+    /* Screen 3 Verified Badge */
+    .mock-shield-icon {
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 25px rgba(16, 185, 129, 0.4);
+      margin: 0 auto 10px;
+    }
+
+    /* Mobile Navigation Indicator */
+    .scrolly-mobile-nav {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      width: 100%;
+      max-width: 320px;
+    }
+
+    .mobile-step-pill {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(2, 132, 199, 0.2);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: #38bdf8;
+    }
+
+    .mobile-step-dots {
+      display: flex;
+      gap: 6px;
+    }
+
+    .mobile-dot {
+      width: 24px;
+      height: 4px;
+      border-radius: 2px;
+      background: rgba(255, 255, 255, 0.2);
+      transition: all 0.3s;
+    }
+
+    .mobile-dot.active {
+      background: #38bdf8;
+      width: 36px;
+    }
+
+    /* Dual-Track Infinite Marquee */
+    .marquee-section {
+      padding: 24px 0;
+      overflow: hidden;
+      background: #090d16;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      position: relative;
+    }
+
+    .marquee-track {
+      display: flex;
+      gap: 32px;
+      width: max-content;
+      animation: marqueeScroll 22s linear infinite;
+    }
+
+    .marquee-track.reverse {
+      animation: marqueeScrollReverse 26s linear infinite;
+      margin-top: 12px;
+    }
+
+    @keyframes marqueeScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    @keyframes marqueeScrollReverse {
+      0% { transform: translateX(-50%); }
+      100% { transform: translateX(0); }
+    }
+
+    .marquee-item {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      font-family: var(--font-mono);
+    }
+
+    .marquee-dot {
+      color: var(--primary-glow);
+      font-size: 16px;
+    }
+
+    /* Bento Grid (Award-Winning Showcase) */
+    .bento-section {
+      padding: 100px 0;
+      position: relative;
+    }
+
+    .section-header {
+      text-align: center;
+      max-width: 700px;
+      margin: 0 auto 60px;
+    }
+
+    .section-tag {
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--primary-glow);
+      margin-bottom: 12px;
+      display: inline-block;
+      font-family: var(--font-mono);
+    }
+
+    .section-title {
+      font-size: clamp(30px, 4.5vw, 48px);
+      font-weight: 800;
+      letter-spacing: -1px;
+      line-height: 1.2;
+      margin-bottom: 16px;
+    }
+
+    .bento-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 24px;
+    }
+
+    /* Relevo Vinco / 8am Dynamic Border Glow Card */
+    .spotlight-card {
+      position: relative;
+      background: var(--bg-card);
+      border-radius: 24px;
+      border: 1px solid var(--border);
+      padding: 32px;
+      overflow: hidden;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s;
+    }
+
+    .spotlight-card::before {
+      content: '';
+      position: absolute;
+      inset: -1px;
+      border-radius: 25px;
+      padding: 1px;
+      background: radial-gradient(
+        500px circle at var(--mouse-x, 0px) var(--mouse-y, 0px),
+        rgba(56, 189, 248, 0.45),
+        transparent 60%
+      );
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+
+    .spotlight-card:hover::before {
+      opacity: 1;
+    }
+
+    .spotlight-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.4);
+    }
+
+    .col-8 { grid-column: span 8; }
+    .col-4 { grid-column: span 4; }
+    .col-6 { grid-column: span 6; }
+    .col-12 { grid-column: span 12; }
+
+    .card-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      font-family: var(--font-mono);
+      padding: 4px 10px;
+      border-radius: 6px;
+      margin-bottom: 16px;
+    }
+
+    .badge-blue { background: rgba(2, 132, 199, 0.15); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.3); }
+    .badge-green { background: rgba(16, 185, 129, 0.15); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.3); }
+    .badge-purple { background: rgba(99, 102, 241, 0.15); color: #a5b4fc; border: 1px solid rgba(99, 102, 241, 0.3); }
+    .badge-amber { background: rgba(245, 158, 11, 0.15); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.3); }
+
+    .bento-title {
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      margin-bottom: 12px;
+    }
+
+    .bento-desc {
+      color: var(--text-muted);
+      font-size: 15px;
+      line-height: 1.6;
+      margin-bottom: 24px;
+    }
+
+    /* Terminal & UI Visual inside Bento */
+    .code-terminal {
+      background: #030712;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
+      padding: 16px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      line-height: 1.7;
+    }
+
+    .terminal-header {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .term-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+    }
+    .td-red { background: #ef4444; }
+    .td-yellow { background: #f59e0b; }
+    .td-green { background: #10b981; }
+
+    .term-code-kw { color: #f43f5e; font-weight: 700; }
+    .term-code-fn { color: #38bdf8; }
+    .term-code-str { color: #34d399; }
+    .term-code-prop { color: #cbd5e1; }
+
+    /* Courses Grid Section */
+    .courses-section {
+      padding: 80px 0;
+      position: relative;
+    }
+
+    .course-card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+      margin-top: 40px;
+    }
+
+    .course-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .course-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--border-highlight);
+      box-shadow: 0 16px 32px rgba(2, 132, 199, 0.2);
+    }
+
+    .course-icon-box {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 16px;
+    }
+
+    .course-title {
+      font-size: 20px;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .course-meta {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 13px;
+      color: var(--text-subtle);
+      margin-bottom: 16px;
+      font-family: var(--font-mono);
+    }
+
+    .course-tag-pill {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text-muted);
+    }
+
+    /* Interactive APK Install Simulator */
+    .install-sim-section {
+      padding: 80px 0;
+      position: relative;
+    }
+
+    .install-sim-card {
+      background: linear-gradient(145deg, rgba(14, 20, 32, 0.85) 0%, rgba(10, 14, 24, 0.95) 100%);
+      border: 1px solid var(--border-highlight);
+      border-radius: 28px;
+      padding: 40px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      align-items: center;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+    }
+
+    .sim-phone-screen {
+      background: #000000;
+      border: 3px solid #1e293b;
+      border-radius: 28px;
+      padding: 24px;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.8);
+    }
+
+    .sim-dialog {
+      background: #1e293b;
+      border-radius: 16px;
+      padding: 20px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .sim-toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .sim-switch {
+      width: 52px;
+      height: 28px;
+      background: #334155;
+      border-radius: 999px;
+      position: relative;
+      cursor: pointer;
+      transition: background 0.25s;
+    }
+
+    .sim-switch.active {
+      background: #10b981;
+    }
+
+    .sim-switch-thumb {
+      width: 22px;
+      height: 22px;
+      background: white;
+      border-radius: 50%;
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .sim-switch.active .sim-switch-thumb {
+      transform: translateX(24px);
+    }
+
+    .sim-status-banner {
+      margin-top: 16px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      background: rgba(16, 185, 129, 0.15);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      color: #34d399;
+      display: none;
+      text-align: center;
+    }
+
+    .sim-status-banner.visible {
+      display: block;
+      animation: fadeIn 0.3s;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* FAQ Section */
+    .faq-section {
+      padding: 80px 0;
+      position: relative;
+    }
+
+    .faq-list {
+      max-width: 800px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .faq-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .faq-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .faq-question {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .faq-arrow {
+      width: 20px;
+      height: 20px;
+      transition: transform 0.3s;
+      flex-shrink: 0;
+    }
+
+    .faq-body {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.35s ease-out, margin-top 0.3s;
+      color: var(--text-muted);
+      font-size: 15px;
+      line-height: 1.6;
+    }
+
+    .faq-item.open .faq-body {
+      max-height: 300px;
+      margin-top: 14px;
+    }
+
+    .faq-item.open .faq-arrow {
+      transform: rotate(180deg);
+    }
+
+    /* Bottom Final CTA */
+    .bottom-cta {
+      padding: 100px 0;
+      text-align: center;
+      background: radial-gradient(circle at 50% 50%, rgba(2, 132, 199, 0.15) 0%, transparent 70%);
+      border-top: 1px solid var(--border);
+      position: relative;
+    }
+
+    /* Footer */
+    footer {
+      padding: 40px 0;
+      border-top: 1px solid var(--border);
+      color: var(--text-subtle);
+      font-size: 14px;
+      text-align: center;
+      background: #04060a;
+    }
+
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      gap: 24px;
+      margin-bottom: 16px;
+    }
+
+    .footer-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .footer-links a:hover {
+      color: var(--primary-glow);
+    }
+
+    .footer-tribute {
+      margin: 14px auto 0;
+      max-width: 680px;
+      font-size: 13px;
+      line-height: 1.65;
+      color: var(--text-muted);
+    }
+
+    .footer-tribute strong {
+      color: var(--text-main);
+      font-weight: 600;
+    }
+
+    /* WhatsApp Floating Action Pill */
+    .whatsapp-float {
+      position: fixed;
+      bottom: 28px;
+      right: 28px;
+      background: linear-gradient(135deg, #25D366 0%, #128C7E 100%);
+      color: white;
+      text-decoration: none;
+      padding: 14px 22px;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 14px;
+      box-shadow: 0 8px 30px rgba(37, 211, 102, 0.45);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      z-index: 99;
+      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .whatsapp-float:hover {
+      transform: translateY(-4px) scale(1.03);
+      box-shadow: 0 14px 40px rgba(37, 211, 102, 0.65);
+    }
+
+    /* ==========================================================================
+       DOWNLOAD HUB MODAL (Solves "File Inaccessible" 100%)
+       ========================================================================== */
+    .download-modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(3, 7, 18, 0.82);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      z-index: 1000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      animation: modalFadeIn 0.25s ease-out forwards;
+    }
+
+    .download-modal-overlay.active {
+      display: flex;
+    }
+
+    @keyframes modalFadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .download-modal-card {
+      background: linear-gradient(145deg, #0b1120 0%, #060913 100%);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: 28px;
+      max-width: 580px;
+      width: 100%;
+      padding: 36px;
+      box-shadow: 0 25px 80px rgba(0, 0, 0, 0.8), 0 0 40px rgba(2, 132, 199, 0.25);
+      position: relative;
+      transform: translateY(0);
+      animation: cardSlideUp 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes cardSlideUp {
+      from { transform: translateY(20px) scale(0.96); opacity: 0; }
+      to { transform: translateY(0) scale(1); opacity: 1; }
+    }
+
+    .modal-close-btn {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 18px;
+      transition: all 0.2s;
+    }
+
+    .modal-close-btn:hover {
+      background: rgba(255, 255, 255, 0.2);
+      color: white;
+      transform: rotate(90deg);
+    }
+
+    .modal-badge-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .modal-title {
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      margin-bottom: 8px;
+    }
+
+    .modal-subtitle {
+      font-size: 14px;
+      color: var(--text-muted);
+      margin-bottom: 24px;
+      line-height: 1.5;
+    }
+
+    .download-channel-group {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    .channel-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(15, 23, 42, 0.8);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px 20px;
+      color: var(--text-main);
+      text-decoration: none;
+      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+      cursor: pointer;
+    }
+
+    .channel-btn:hover {
+      background: rgba(30, 41, 59, 0.9);
+      border-color: var(--border-highlight);
+      transform: translateY(-2px);
+    }
+
+    .channel-btn.featured {
+      background: linear-gradient(135deg, rgba(2, 132, 199, 0.25) 0%, rgba(99, 102, 241, 0.2) 100%);
+      border-color: rgba(56, 189, 248, 0.5);
+      box-shadow: 0 4px 20px rgba(2, 132, 199, 0.2);
+    }
+
+    .channel-btn.whatsapp-direct {
+      background: linear-gradient(135deg, rgba(37, 211, 102, 0.2) 0%, rgba(18, 140, 126, 0.2) 100%);
+      border-color: rgba(37, 211, 102, 0.45);
+    }
+
+    .channel-btn.whatsapp-direct:hover {
+      border-color: #25D366;
+      box-shadow: 0 6px 25px rgba(37, 211, 102, 0.3);
+    }
+
+    .channel-left {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .channel-icon-circle {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 20px;
+    }
+
+    .channel-texts {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .channel-title {
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .channel-desc {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .channel-action-badge {
+      font-size: 11px;
+      font-weight: 700;
+      font-family: var(--font-mono);
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text-main);
+      white-space: nowrap;
+    }
+
+    .modal-qr-box {
+      background: linear-gradient(135deg, rgba(2, 132, 199, 0.08) 0%, rgba(99, 102, 241, 0.06) 100%);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      border-radius: 16px;
+      padding: 16px;
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      margin-bottom: 20px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+    }
+
+    .modal-qr-link {
+      display: block;
+      flex-shrink: 0;
+      border-radius: 10px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .modal-qr-link:hover {
+      transform: scale(1.04);
+      box-shadow: 0 0 20px rgba(56, 189, 248, 0.4);
+    }
+
+    .modal-qr-svg {
+      width: 96px;
+      height: 96px;
+      background: #ffffff;
+      padding: 5px;
+      border-radius: 10px;
+      display: block;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+    }
+
+    .qr-text-info {
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    .modal-security-footer {
+      font-size: 12px;
+      color: var(--text-subtle);
+      border-top: 1px solid var(--border);
+      padding-top: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    /* Base Stats Grid for Offline SQLite Card */
+    .offline-stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-top: 16px;
+    }
+    .offline-stat-box {
+      background: rgba(255, 255, 255, 0.04);
+      padding: 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      text-align: center;
+    }
+    .offline-stat-box .stat-val {
+      font-size: 18px;
+      font-weight: 800;
+    }
+    .offline-stat-box .stat-lbl {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    /* ==========================================================================
+       RESPONSIVE DESIGN (100% Mobile & Tablet Optimized)
+       ========================================================================== */
+    @media (max-width: 900px) {
+      .scrolly-hud-left {
+        top: 74px;
+        left: 16px;
+      }
+      .chronograph-dial {
+        width: 72px;
+        height: 72px;
+      }
+      .dial-percent {
+        font-size: 15px;
+      }
+      .chapter-pills-list {
+        display: none;
+      }
+      .scrolly-hud-right {
+        display: none;
+      }
+      .callout-tag {
+        display: none !important;
+      }
+      .bento-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+      .col-8, .col-4, .col-6, .col-12 {
+        grid-column: span 1;
+      }
+      .install-sim-card {
+        grid-template-columns: 1fr;
+        padding: 30px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      /* Turn off heavy cursor tracker on touch screens for 60-120fps smoothness */
+      .cursor-spotlight {
+        display: none;
+      }
+
+      /* Navbar */
+      nav {
+        height: 64px;
+      }
+      .nav-right-actions .nav-link {
+        display: none;
+      }
+      .nav-btn {
+        padding: 8px 16px;
+        font-size: 13px;
+        gap: 6px;
+      }
+      .logo-title {
+        font-size: 18px;
+      }
+      .logo-tag {
+        display: none;
+      }
+      .logo-badge-icon {
+        width: 36px;
+        height: 36px;
+        border-radius: 10px;
+      }
+
+      /* Hero Section */
+      .hero {
+        padding-top: 105px;
+        padding-bottom: 45px;
+      }
+      .hero-title {
+        font-size: clamp(28px, 8vw, 44px);
+        letter-spacing: -1px;
+        line-height: 1.15;
+        margin-bottom: 16px;
+      }
+      .hero-subtitle {
+        font-size: 15px;
+        margin-bottom: 26px;
+        padding: 0 4px;
+        line-height: 1.55;
+      }
+      .cta-cluster {
+        flex-direction: column;
+        width: 100%;
+        max-width: 340px;
+        margin: 0 auto 30px;
+        gap: 12px;
+      }
+      .cta-cluster .btn-primary,
+      .cta-cluster .btn-secondary {
+        width: 100%;
+        justify-content: center;
+        padding: 14px 20px;
+        font-size: 15px;
+      }
+      .trust-badges {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px 14px;
+        text-align: left;
+        max-width: 340px;
+        margin: 0 auto 36px;
+        font-size: 12px;
+      }
+
+      /* Minimalist Scrollytelling Section on Mobile */
+      .scrolly-section-wrapper {
+        height: 300vh;
+        display: block;
+        width: 100%;
+        overflow: visible !important;
+        position: relative;
+        box-sizing: border-box;
+      }
+      .scrolly-sticky-viewport {
+        position: -webkit-sticky;
+        position: sticky;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100vh;
+        height: 100dvh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+        z-index: 20;
+        box-sizing: border-box;
+        padding-top: 60px;
+        padding-bottom: 16px;
+      }
+      .scrolly-layout {
+        grid-template-columns: 1fr;
+        justify-items: center;
+        text-align: center;
+        gap: 12px;
+        padding: 0 16px;
+        width: 100%;
+      }
+      .scrolly-narrative {
+        display: none;
+      }
+      .scrolly-mobile-nav {
+        display: flex;
+      }
+      .minimal-phone {
+        width: 250px;
+        height: 480px;
+        max-height: calc(100dvh - 160px);
+        border-width: 6px;
+        border-radius: 36px;
+        transform: none !important;
+      }
+      .minimal-phone:hover {
+        transform: none !important;
+      }
+      .phone-notch {
+        width: 64px;
+        height: 14px;
+        margin: 6px auto 4px;
+      }
+
+      /* Bento Section on Mobile */
+      .bento-section {
+        padding: 55px 0;
+      }
+      .section-header {
+        margin-bottom: 34px;
+      }
+      .section-title {
+        font-size: clamp(24px, 6.5vw, 32px);
+      }
+      .spotlight-card {
+        padding: 22px 18px;
+        border-radius: 20px;
+      }
+      .bento-title {
+        font-size: 20px;
+      }
+      .bento-desc {
+        font-size: 14px;
+        margin-bottom: 18px;
+      }
+      .code-terminal {
+        padding: 12px;
+        font-size: 11px;
+        line-height: 1.5;
+        overflow-x: auto;
+      }
+
+      /* Courses Section on Mobile */
+      .courses-section {
+        padding: 50px 0;
+      }
+      .course-card-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+        margin-top: 24px;
+      }
+      .course-card {
+        padding: 20px 18px;
+        border-radius: 18px;
+      }
+
+      /* Install Simulator on Mobile */
+      .install-sim-section {
+        padding: 50px 0;
+      }
+      .install-sim-card {
+        padding: 20px 16px;
+        border-radius: 20px;
+        gap: 24px;
+      }
+      .sim-phone-screen {
+        padding: 16px;
+        border-radius: 20px;
+      }
+
+      /* FAQ Section on Mobile */
+      .faq-section {
+        padding: 50px 0;
+      }
+      .faq-item {
+        padding: 18px 16px;
+        border-radius: 14px;
+      }
+      .faq-question {
+        font-size: 16px;
+      }
+
+      /* Bottom CTA */
+      .bottom-cta {
+        padding: 60px 0;
+      }
+      .bottom-cta .btn-primary,
+      .bottom-cta .btn-secondary {
+        width: 100%;
+        max-width: 340px;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .container {
+        padding: 0 16px;
+      }
+      .whatsapp-float {
+        padding: 13px;
+        border-radius: 50%;
+        bottom: 18px;
+        right: 18px;
+        width: 50px;
+        height: 50px;
+        justify-content: center;
+        box-shadow: 0 6px 25px rgba(37, 211, 102, 0.55);
+      }
+      .whatsapp-float span {
+        display: none;
+      }
+      .offline-stats-grid {
+        grid-template-columns: 1fr;
+        gap: 8px;
+      }
+      .offline-stat-box {
+        padding: 10px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .offline-stat-box .stat-lbl {
+        margin-top: 0;
+      }
+
+      /* Download Modal Mobile Bottom Sheet Styling */
+      .download-modal-overlay {
+        padding: 8px;
+        align-items: flex-end;
+      }
+      .download-modal-card {
+        padding: 24px 18px;
+        border-radius: 24px 24px 18px 18px;
+        max-height: 88vh;
+        overflow-y: auto;
+      }
+      .modal-title {
+        font-size: 21px;
+      }
+      .modal-subtitle {
+        font-size: 13px;
+        margin-bottom: 16px;
+      }
+      .download-channel-group {
+        gap: 10px;
+        margin-bottom: 16px;
+      }
+      .channel-btn {
+        padding: 12px 14px;
+        border-radius: 14px;
+      }
+      .channel-left {
+        gap: 12px;
+      }
+      .channel-icon-circle {
+        width: 38px;
+        height: 38px;
+        font-size: 16px;
+      }
+      .channel-title {
+        font-size: 14px;
+      }
+      .channel-desc {
+        font-size: 11px;
+      }
+      .channel-action-badge {
+        padding: 5px 10px;
+        font-size: 10px;
+      }
+      /* On a mobile screen, scanning a QR code with the same phone camera is impossible */
+      .modal-qr-box {
+        display: none;
+      }
+    }
+
+    @media (max-width: 400px), (max-height: 680px) {
+      .scrolly-3d-stage {
+        width: 206px;
+        height: 390px;
+        perspective: 750px;
+      }
+      .phone-assembly {
+        width: 198px;
+        height: 375px;
+      }
+      .assembly-layer {
+        border-radius: 28px;
+      }
+    }
+
+    .download-toast {
+      position: fixed;
+      bottom: 96px;
+      left: 50%;
+      transform: translateX(-50%) translateY(80px);
+      background: rgba(11, 15, 25, 0.95);
+      border: 1px solid rgba(56, 189, 248, 0.5);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.8), 0 0 25px rgba(2, 132, 199, 0.4);
+      padding: 14px 28px;
+      border-radius: 999px;
+      color: #f8fafc;
+      font-size: 14px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      z-index: 9999;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+      backdrop-filter: blur(16px);
+      text-align: center;
+      max-width: 90vw;
+    }
+    .download-toast.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+
+    .icon {
+      width: 22px;
+      height: 22px;
+      fill: currentColor;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Ambient Cursor Glow Tracker -->
+  <div class="cursor-spotlight" id="cursorSpotlight"></div>
+
+  <!-- Background Ambience -->
+  <div class="ambient-bg-layer" aria-hidden="true">
+    <div class="bg-grid"></div>
+    <div class="ambient-orb orb-1"></div>
+    <div class="ambient-orb orb-2"></div>
+  </div>
+
+  <!-- Navbar -->
+  <nav>
+    <div class="container nav-container">
+      <a href="#" class="logo-group">
+        <div class="logo-badge-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 3L1 9l4 2.18v6L12 21l7-3.82v-6l2-1.09V17h2V9L12 3zm6.82 6L12 12.72 5.18 9 12 5.28 18.82 9zM17 15.99l-5 2.73-5-2.73v-3.72L12 15l5-2.73v3.72z"/></svg>
+        </div>
+        <div>
+          <span class="logo-title">CourseHub</span>
+          <span class="logo-tag dynamic-app-version">v1.0.2</span>
+        </div>
+      </a>
+
+      <div class="nav-right-actions">
+        <a href="#scrollyTrack" class="nav-link">3D Scrolly</a>
+        <a href="#features" class="nav-link">Features</a>
+        <a href="#install" class="nav-link">Install Guide</a>
+        <a href="https://github.com/muhammad-junaid-ags-developer/CourseHub/releases/latest/download/CourseHub.apk" download="CourseHub.apk" class="nav-btn" onclick="handleDirectApkDownload(event)">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96zM17 13l-5 5-5-5h3V9h4v4h3z"/></svg>
+          Download App
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <header class="hero">
+    <div class="container">
+      <div class="pill-badge">
+        <span class="live-dot"></span> <span class="dynamic-hero-version">Android v1.0.2 • 100% Free Access</span>
+      </div>
+
+      <h1 class="hero-title">
+        Master High-Income Skills <br>
+        <span class="gradient-text">Right From Your Phone</span>
+      </h1>
+
+      <p class="hero-subtitle">
+        Step-by-step practical courses in Programming, Full-Stack Web, UI/UX Design, and Upwork Freelancing. Tailored for ambitious Pakistani & global self-taught learners.
+      </p>
+
+      <div class="cta-cluster" id="download">
+        <a href="https://github.com/muhammad-junaid-ags-developer/CourseHub/releases/latest/download/CourseHub.apk" download="CourseHub.apk" class="btn-primary" onclick="handleDirectApkDownload(event)">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96zM17 13l-5 5-5-5h3V9h4v4h3z"/></svg>
+          Download APK (Direct)
+        </a>
+
+        <button class="btn-secondary" onclick="openDownloadModal()">
+          <span>💬</span> WhatsApp & Mirror Options
+        </button>
+
+        <a href="#scrollyTrack" class="btn-secondary">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+          Explore 3D Scrolly
+        </a>
+      </div>
+
+      <div class="trust-badges">
+        <div class="trust-item"><span class="trust-icon">✓</span> Android 8.0+ Compatible</div>
+        <div class="trust-item"><span class="trust-icon">✓</span> Verified Safe & Clean APK</div>
+        <div class="trust-item"><span class="trust-icon">✓</span> Easypaisa & Local Gateway</div>
+        <div class="trust-item"><span class="trust-icon">✓</span> Fast Direct Download (~31 MB)</div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==========================================================================
+       WATCH-STYLE SCROLL-DRIVEN INTERACTIVE SHOWCASE (Scrollytelling Engine)
+       ========================================================================== -->
+  <!-- ==========================================================================
+       MINIMALIST & OPTIMIZED SCROLLYTELLING SHOWCASE
+       ========================================================================== -->
+  <section class="scrolly-section-wrapper" id="scrollyTrack">
+    <div class="scrolly-sticky-viewport">
+      
+      <!-- Mobile Top Step Header -->
+      <div class="scrolly-mobile-nav">
+        <span class="mobile-step-pill" id="mobileStepPill">01 // ROADMAPS</span>
+        <div class="mobile-step-dots">
+          <div class="mobile-dot active" id="mDot1"></div>
+          <div class="mobile-dot" id="mDot2"></div>
+          <div class="mobile-dot" id="mDot3"></div>
+        </div>
+      </div>
+
+      <div class="scrolly-layout">
+        
+        <!-- Left Narrative Column (Desktop) -->
+        <div class="scrolly-narrative">
+          <div class="scrolly-badge-pill">
+            <span class="live-dot"></span> NATIVE ANDROID EXPERIENCE
+          </div>
+
+          <h2 class="scrolly-headline">
+            Engineered For Speed, Focus, & Zero Buffering
+          </h2>
+
+          <p class="scrolly-desc">
+            Learn high-income skills directly from your smartphone. Designed with fluid native interactions, lightweight caching, and reliable offline playback.
+          </p>
+
+          <div class="scrolly-steps-list">
+            <!-- Step 1 -->
+            <div class="scrolly-step-card active" id="stepCard1" onclick="jumpToChapter(0.12)">
+              <span class="step-number">01</span>
+              <div class="step-content">
+                <div class="step-title">Structured Skill Roadmaps</div>
+                <div class="step-detail">Clear, step-by-step paths in Android Kotlin, Full-Stack Web, and Upwork freelancing.</div>
+              </div>
+            </div>
+
+            <!-- Step 2 -->
+            <div class="scrolly-step-card" id="stepCard2" onclick="jumpToChapter(0.50)">
+              <span class="step-number">02</span>
+              <div class="step-content">
+                <div class="step-title">100% Offline Video Cache</div>
+                <div class="step-detail">Zero buffering even in low signal areas. Save entire modules to phone storage in 1 tap.</div>
+              </div>
+            </div>
+
+            <!-- Step 3 -->
+            <div class="scrolly-step-card" id="stepCard3" onclick="jumpToChapter(0.88)">
+              <span class="step-number">03</span>
+              <div class="step-content">
+                <div class="step-title">Verified Direct APK Access</div>
+                <div class="step-detail">Instant free download (~31MB). Clean, ad-free, and fully compatible with Android 8.0 to 15.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Stage: Minimalist Centered Phone -->
+        <div class="scrolly-stage">
+          <div class="minimal-phone" id="scrollyPhone">
+            
+            <!-- Dynamic Island Notch -->
+            <div class="phone-notch"></div>
+
+            <!-- Screens Container -->
+            <div class="phone-screens-wrapper">
+              
+              <!-- Screen 1: Course Roadmaps -->
+              <div class="phone-screen active" id="phoneScreen1">
+                <div class="mock-topbar">
+                  <span class="mock-brand">
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="#38bdf8"><path d="M12 3L1 9l4 2.18v6L12 21l7-3.82v-6l2-1.09V17h2V9L12 3zm6.82 6L12 12.72 5.18 9 12 5.28 18.82 9z"/></svg>
+                    CourseHub
+                  </span>
+                  <div class="mock-avatar">CH</div>
+                </div>
+
+                <div style="display: flex; flex-direction: column; gap: 8px;">
+                  <!-- In Progress Course Card -->
+                  <div class="mock-card mock-card-highlight">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px;">
+                      <span class="mock-badge mock-badge-blue">CURRENT LESSON</span>
+                      <span style="font-size: 10px; font-weight: 700; color: #38bdf8;">18/24</span>
+                    </div>
+                    <div style="font-size: 12px; font-weight: 800; color: #fff; margin-bottom: 2px;">
+                      Android Kotlin & Compose
+                    </div>
+                    <div style="font-size: 10px; color: var(--text-muted);">
+                      State, Architecture & ViewModels
+                    </div>
+                    <div class="mock-progress-bar">
+                      <div class="mock-progress-fill" style="width: 75%;"></div>
+                    </div>
+                  </div>
+
+                  <!-- Next Course Card -->
+                  <div class="mock-card">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px;">
+                      <span class="mock-badge mock-badge-green">HIGH-INCOME</span>
+                      <span style="font-size: 10px; color: #34d399; font-weight: 700;">$50/HR</span>
+                    </div>
+                    <div style="font-size: 12px; font-weight: 800; color: #fff; margin-bottom: 2px;">
+                      Upwork Client Acquisition
+                    </div>
+                    <div style="font-size: 10px; color: var(--text-muted);">
+                      Proposal templates & direct contracts
+                    </div>
+                  </div>
+
+                  <!-- Web Dev Card -->
+                  <div class="mock-card" style="padding: 10px 12px;">
+                    <div style="font-size: 11px; font-weight: 700; color: #fff;">
+                      Full-Stack Web Masterclass
+                    </div>
+                    <div style="font-size: 9px; color: var(--text-muted); margin-top: 2px;">
+                      Node.js, PostgreSQL & React
+                    </div>
+                  </div>
+                </div>
+
+                <a href="#download" class="mock-action-btn">
+                  ▶ Resume Lesson 19
+                </a>
+              </div>
+
+              <!-- Screen 2: 100% Offline Video Player -->
+              <div class="phone-screen" id="phoneScreen2">
+                <div class="mock-topbar">
+                  <span class="mock-brand">
+                    <span class="mock-badge mock-badge-green">OFFLINE MODE</span>
+                  </span>
+                  <span style="font-size: 10px; color: var(--text-muted);">1080P • 60 FPS</span>
+                </div>
+
+                <div class="mock-video-box">
+                  <div class="mock-play-circle">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="#fff"><path d="M8 5v14l11-7z"/></svg>
+                  </div>
+                  <div style="font-size: 11px; font-weight: 700; color: #fff; text-align: center;">
+                    Lesson 19: Room DB & Coroutines
+                  </div>
+                  <div class="mock-video-scrubber">
+                    <div class="mock-video-fill"></div>
+                  </div>
+                  <div style="display: flex; justify-content: space-between; width: 100%; font-size: 9px; color: var(--text-subtle); font-family: var(--font-mono);">
+                    <span>14:20</span>
+                    <span>25:40</span>
+                  </div>
+                </div>
+
+                <div class="mock-card" style="background: rgba(16, 185, 129, 0.08); border-color: rgba(16, 185, 129, 0.25);">
+                  <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 4px;">
+                    <span style="color: #34d399; font-size: 12px;">✓</span>
+                    <span style="font-size: 11px; font-weight: 800; color: #34d399;">Saved to Local Storage</span>
+                  </div>
+                  <div style="font-size: 10px; color: var(--text-muted);">
+                    Watch without mobile data or internet connection. Zero buffering.
+                  </div>
+                </div>
+
+                <div style="font-size: 10px; color: var(--text-subtle); text-align: center; font-family: var(--font-mono);">
+                  CACHE FOOTPRINT: 3.2 GB AVAILABLE
+                </div>
+              </div>
+
+              <!-- Screen 3: Verified APK & Free Access -->
+              <div class="phone-screen" id="phoneScreen3">
+                <div class="mock-topbar">
+                  <span class="mock-brand">
+                    <span class="live-dot" style="background: #10b981;"></span>
+                    <span>V1.0 STABLE</span>
+                  </span>
+                  <span style="font-size: 10px; color: #34d399;">VERIFIED</span>
+                </div>
+
+                <div style="text-align: center; padding: 10px 0;">
+                  <div class="mock-shield-icon">
+                    <svg viewBox="0 0 24 24" width="28" height="28" fill="#fff"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-2 16l-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z"/></svg>
+                  </div>
+                  <div style="font-size: 15px; font-weight: 800; color: #fff; margin-bottom: 4px;">
+                    100% Free Lifetime Beta
+                  </div>
+                  <div style="font-size: 11px; color: var(--text-muted); line-height: 1.4;">
+                    No subscription. No forced ads. Built for self-taught students.
+                  </div>
+                </div>
+
+                <div class="mock-card" style="text-align: center; padding: 10px;">
+                  <div style="font-size: 10px; color: #38bdf8; font-weight: 700; margin-bottom: 2px;">
+                    DIRECT APK DOWNLOAD
+                  </div>
+                  <div style="font-size: 11px; color: var(--text-muted);">
+                    File Size: ~31 MB • Android 8.0+
+                  </div>
+                </div>
+
+                <a href="https://github.com/muhammad-junaid-ags-developer/CourseHub/releases/latest/download/CourseHub.apk" download="CourseHub.apk" class="mock-action-btn" style="background: linear-gradient(135deg, #10b981 0%, #059669 100%);" onclick="handleDirectApkDownload(event)">
+                  📥 Download CourseHub APK
+                </a>
+              </div>
+
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Dual-Track Kinetic Marquee -->
+  <section class="marquee-section">
+    <div class="marquee-track">
+      <div class="marquee-item"><span>01 // ANDROID JETPACK COMPOSE</span> <span class="marquee-dot">✦</span></div>
+      <div class="marquee-item"><span>02 // FULL STACK WEB</span> <span class="marquee-dot">✦</span></div>
+      <div class="marquee-item"><span>03 // FIGMA DESIGN SYSTEMS</span> <span class="marquee-dot">✦</span></div>
+      <div class="marquee-item"><span>04 // UPWORK HIGH TICKET</span> <span class="marquee-dot">✦</span></div>
+      <div class="marquee-item"><span>05 // EASYPAISA INSTANT</span> <span class="marquee-dot">✦</span></div>
+      <div class="marquee-item"><span>06 // GOOGLE FIREBASE CLOUD</span> <span class="marquee-dot">✦</span></div>
+      <!-- Duplicate for infinite seamless marquee -->
+      <div class="marquee-item"><span>01 // ANDROID JETPACK COMPOSE</span> <span class="marquee-dot">✦</span></div>
+      <div class="marquee-item"><span>02 // FULL STACK WEB</span> <span class="marquee-dot">✦</span></div>
+      <div class="marquee-item"><span>03 // FIGMA DESIGN SYSTEMS</span> <span class="marquee-dot">✦</span></div>
+      <div class="marquee-item"><span>04 // UPWORK HIGH TICKET</span> <span class="marquee-dot">✦</span></div>
+      <div class="marquee-item"><span>05 // EASYPAISA INSTANT</span> <span class="marquee-dot">✦</span></div>
+      <div class="marquee-item"><span>06 // GOOGLE FIREBASE CLOUD</span> <span class="marquee-dot">✦</span></div>
+    </div>
+    <div class="marquee-track reverse">
+      <div class="marquee-item"><span>⚡ 100% FREE EARLY ACCESS</span> <span class="marquee-dot">✦</span></div>
+      <div class="marquee-item"><span>🛡️ VIRUS-FREE VERIFIED APK</span> <span class="marquee-dot">✦</span></div>
+      <div class="marquee-item"><span>🇵🇰 BUILT FOR PAKISTANI STUDENTS</span> <span class="marquee-dot">✦</span></div>
+      <div class="marquee-item"><span>🎬 ZERO BUFFERING OFFLINE CACHE</span> <span class="marquee-dot">✦</span></div>
+      <div class="marquee-item"><span>⚡ 100% FREE EARLY ACCESS</span> <span class="marquee-dot">✦</span></div>
+      <div class="marquee-item"><span>🛡️ VIRUS-FREE VERIFIED APK</span> <span class="marquee-dot">✦</span></div>
+      <div class="marquee-item"><span>🇵🇰 BUILT FOR PAKISTANI STUDENTS</span> <span class="marquee-dot">✦</span></div>
+      <div class="marquee-item"><span>🎬 ZERO BUFFERING OFFLINE CACHE</span> <span class="marquee-dot">✦</span></div>
+    </div>
+  </section>
+
+  <!-- Bento Grid (Award-Winning Showcase) -->
+  <section class="bento-section" id="features">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">ENGINEERED FOR EXCELLENCE</span>
+        <h2 class="section-title">Everything You Need To Earn In Dollars</h2>
+        <p style="color: var(--text-muted); font-size: 16px;">
+          Built from the ground up to solve common barriers: expensive dollar fees, unstable internet, and outdated theoretical lectures.
+        </p>
+      </div>
+
+      <div class="bento-grid">
+        <!-- Card 1: Upwork Freelancing (Large Span 8) -->
+        <div class="spotlight-card col-8">
+          <span class="card-badge badge-green">HIGH-INCOME SKILL</span>
+          <h3 class="bento-title">Practical Upwork & Remote Client Acquisition</h3>
+          <p class="bento-desc">
+            Learn how to pitch international clients, write winning proposals, build a bulletproof portfolio, and safely receive USD/EUR earnings straight into your Pakistani bank account.
+          </p>
+          <div class="code-terminal">
+            <div class="terminal-header">
+              <span class="term-dot td-red"></span>
+              <span class="term-dot td-yellow"></span>
+              <span class="term-dot td-green"></span>
+              <span style="margin-left: 8px; color: var(--text-subtle);">upwork_contract_milestone.json</span>
+            </div>
+            <div><span class="term-code-kw">const</span> <span class="term-code-fn">contract</span> = {</div>
+            <div style="padding-left: 16px;"><span class="term-code-prop">client</span>: <span class="term-code-str">"San Francisco Tech Hub LLC"</span>,</div>
+            <div style="padding-left: 16px;"><span class="term-code-prop">rate</span>: <span class="term-code-str">"$50.00 / hr"</span>,</div>
+            <div style="padding-left: 16px;"><span class="term-code-prop">milestoneStatus</span>: <span class="term-code-str">"Funded & Escrow Verified"</span>,</div>
+            <div style="padding-left: 16px;"><span class="term-code-prop">payoutGateway</span>: <span class="term-code-str">"Direct to Pakistani Bank"</span></div>
+            <div>};</div>
+          </div>
+        </div>
+
+        <!-- Card 2: 100% Free / Early Access (Span 4) -->
+        <div class="spotlight-card col-4">
+          <span class="card-badge badge-blue">LIMITED COHORT</span>
+          <h3 class="bento-title">100% Free Early Access</h3>
+          <p class="bento-desc">
+            No credit card. No paywall. Download the APK today and unlock premium modules free during our public beta.
+          </p>
+          <div style="margin-top: 10px; padding: 20px; background: rgba(2, 132, 199, 0.1); border-radius: 16px; border: 1px solid rgba(56, 189, 248, 0.3); text-align: center;">
+            <div style="font-size: 32px; font-weight: 800; color: #38bdf8;">Rs. 0</div>
+            <div style="font-size: 12px; color: var(--text-muted); margin-top: 4px;">Public Beta Cohort (Normally Rs. 15,000)</div>
+          </div>
+        </div>
+
+        <!-- Card 3: Easypaisa & Local Gateway (Span 4) -->
+        <div class="spotlight-card col-4">
+          <span class="card-badge badge-amber">LOCAL PAYMENT</span>
+          <h3 class="bento-title">Easypaisa & JazzCash Integrated</h3>
+          <p class="bento-desc">
+            No international credit card needed. Quick payment proof upload via Android's Photo Picker with instant manual review.
+          </p>
+          <div style="display: flex; gap: 10px; align-items: center; margin-top: 16px;">
+            <div style="background: rgba(16, 185, 129, 0.15); border: 1px solid rgba(16, 185, 129, 0.3); padding: 8px 14px; border-radius: 10px; font-size: 13px; font-weight: 700; color: #34d399;">
+              ✓ Easypaisa
+            </div>
+            <div style="background: rgba(245, 158, 11, 0.15); border: 1px solid rgba(245, 158, 11, 0.3); padding: 8px 14px; border-radius: 10px; font-size: 13px; font-weight: 700; color: #fbbf24;">
+              ✓ JazzCash
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 4: Offline SQLite Sync (Span 8) -->
+        <div class="spotlight-card col-8">
+          <span class="card-badge badge-purple">LOW DATA USAGE</span>
+          <h3 class="bento-title">Smart Offline Lecture & Progress Caching</h3>
+          <p class="bento-desc">
+            Unstable 4G or load-shedding? CourseHub uses an embedded Room SQLite database so course notes, checklists, and video positions are stored locally on your device.
+          </p>
+          <div class="offline-stats-grid">
+            <div class="offline-stat-box">
+              <div class="stat-val" style="color: #38bdf8;">0ms</div>
+              <div class="stat-lbl">Instant Resume</div>
+            </div>
+            <div class="offline-stat-box">
+              <div class="stat-val" style="color: #34d399;">100%</div>
+              <div class="stat-lbl">Offline Notes</div>
+            </div>
+            <div class="offline-stat-box">
+              <div class="stat-val" style="color: #fbbf24;">31 MB</div>
+              <div class="stat-lbl">Total App Size</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Courses Grid -->
+  <section class="courses-section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">POPULAR TRACKS</span>
+        <h2 class="section-title">Explore Current Course Catalog</h2>
+        <p style="color: var(--text-muted); font-size: 16px;">
+          Hands-on projects designed to prepare you for international freelancing and full-time software roles.
+        </p>
+      </div>
+
+      <div class="course-card-grid">
+        <!-- Course 1 -->
+        <div class="course-card spotlight-card">
+          <div>
+            <div class="course-icon-box" style="background: rgba(2, 132, 199, 0.15); color: #38bdf8;">
+              <span style="font-size: 26px;">📱</span>
+            </div>
+            <h4 class="course-title">Android Development with Jetpack Compose</h4>
+            <div class="course-meta">
+              <span>24 Lessons</span> • <span>Intermediate</span>
+            </div>
+            <p style="font-size: 14px; color: var(--text-muted); line-height: 1.6; margin-bottom: 20px;">
+              Learn Kotlin, StateFlow, Coroutines, MVVM architecture, and build 4 commercial-grade Android apps.
+            </p>
+          </div>
+          <a href="https://github.com/muhammad-junaid-ags-developer/CourseHub/releases/latest/download/CourseHub.apk" download="CourseHub.apk" class="nav-btn" style="width: 100%; justify-content: center;" onclick="handleDirectApkDownload(event)">
+            Download Free APK
+          </a>
+        </div>
+
+        <!-- Course 2 -->
+        <div class="course-card spotlight-card">
+          <div>
+            <div class="course-icon-box" style="background: rgba(99, 102, 241, 0.15); color: #818cf8;">
+              <span style="font-size: 26px;">💻</span>
+            </div>
+            <h4 class="course-title">Full-Stack Web Development</h4>
+            <div class="course-meta">
+              <span>32 Lessons</span> • <span>Beginner to Pro</span>
+            </div>
+            <p style="font-size: 14px; color: var(--text-muted); line-height: 1.6; margin-bottom: 20px;">
+              Master HTML5, Modern CSS, JavaScript ES6+, React, Node.js, and API deployment on cloud servers.
+            </p>
+          </div>
+          <a href="https://github.com/muhammad-junaid-ags-developer/CourseHub/releases/latest/download/CourseHub.apk" download="CourseHub.apk" class="nav-btn" style="width: 100%; justify-content: center;" onclick="handleDirectApkDownload(event)">
+            Download Free APK
+          </a>
+        </div>
+
+        <!-- Course 3 -->
+        <div class="course-card spotlight-card">
+          <div>
+            <div class="course-icon-box" style="background: rgba(16, 185, 129, 0.15); color: #34d399;">
+              <span style="font-size: 26px;">💼</span>
+            </div>
+            <h4 class="course-title">Upwork High-Ticket Freelancing</h4>
+            <div class="course-meta">
+              <span>18 Lessons</span> • <span>All Levels</span>
+            </div>
+            <p style="font-size: 14px; color: var(--text-muted); line-height: 1.6; margin-bottom: 20px;">
+              From zero reviews to Top Rated Plus. Learn bidding strategy, hourly rate scaling, and client retention.
+            </p>
+          </div>
+          <a href="https://github.com/muhammad-junaid-ags-developer/CourseHub/releases/latest/download/CourseHub.apk" download="CourseHub.apk" class="nav-btn" style="width: 100%; justify-content: center;" onclick="handleDirectApkDownload(event)">
+            Download Free APK
+          </a>
+        </div>
+
+        <!-- Course 4 -->
+        <div class="course-card spotlight-card">
+          <div>
+            <div class="course-icon-box" style="background: rgba(245, 158, 11, 0.15); color: #fbbf24;">
+              <span style="font-size: 26px;">🎨</span>
+            </div>
+            <h4 class="course-title">UI/UX Design Systems & Figma</h4>
+            <div class="course-meta">
+              <span>20 Lessons</span> • <span>Beginner</span>
+            </div>
+            <p style="font-size: 14px; color: var(--text-muted); line-height: 1.6; margin-bottom: 20px;">
+              Create modern mobile & web layouts, wireframes, auto-layout components, and interactive prototypes.
+            </p>
+          </div>
+          <a href="https://github.com/muhammad-junaid-ags-developer/CourseHub/releases/latest/download/CourseHub.apk" download="CourseHub.apk" class="nav-btn" style="width: 100%; justify-content: center;" onclick="handleDirectApkDownload(event)">
+            Download Free APK
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive APK Install Simulator -->
+  <section class="install-sim-section" id="install">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">2-SECOND SETUP</span>
+        <h2 class="section-title">How To Install On Your Android Device</h2>
+        <p style="color: var(--text-muted); font-size: 16px;">
+          Direct APK installs give you instant access ahead of the Play Store release. Here is how simple it is:
+        </p>
+      </div>
+
+      <div class="install-sim-card spotlight-card">
+        <div>
+          <h3 style="font-size: 24px; font-weight: 800; margin-bottom: 16px;">Quick APK Permission Guide</h3>
+          <p style="color: var(--text-muted); font-size: 15px; margin-bottom: 24px; line-height: 1.6;">
+            Android shows a security prompt for any direct APK download. It takes just 2 seconds to allow:
+          </p>
+
+          <div style="display: flex; flex-direction: column; gap: 14px;">
+            <div style="display: flex; gap: 12px; align-items: flex-start;">
+              <span style="width: 28px; height: 28px; border-radius: 50%; background: #0284c7; color: white; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 13px; flex-shrink: 0;">1</span>
+              <div>
+                <strong style="color: white; font-size: 15px;">Tap Download APK</strong>
+                <p style="color: var(--text-muted); font-size: 13px;">Save <code>CourseHub.apk</code> (~31 MB) to your phone's Downloads.</p>
+              </div>
+            </div>
+
+            <div style="display: flex; gap: 12px; align-items: flex-start;">
+              <span style="width: 28px; height: 28px; border-radius: 50%; background: #0284c7; color: white; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 13px; flex-shrink: 0;">2</span>
+              <div>
+                <strong style="color: white; font-size: 15px;">Tap 'Download anyway'</strong>
+                <p style="color: var(--text-muted); font-size: 13px;">Chrome displays standard notice for non-Play Store files.</p>
+              </div>
+            </div>
+
+            <div style="display: flex; gap: 12px; align-items: flex-start;">
+              <span style="width: 28px; height: 28px; border-radius: 50%; background: #0284c7; color: white; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 13px; flex-shrink: 0;">3</span>
+              <div>
+                <strong style="color: white; font-size: 15px;">Toggle 'Allow from this source'</strong>
+                <p style="color: var(--text-muted); font-size: 13px;">Enable Chrome or My Files to finish installing in 1 tap!</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Simulator Screen -->
+        <div class="sim-phone-screen">
+          <div style="text-align: center; margin-bottom: 16px;">
+            <span style="font-size: 11px; font-weight: 700; color: var(--primary-glow); font-family: var(--font-mono);">
+              INTERACTIVE PERMISSION SIMULATOR
+            </span>
+          </div>
+
+          <div class="sim-dialog">
+            <div style="font-weight: 800; font-size: 15px; margin-bottom: 6px;">Install unknown apps</div>
+            <p style="font-size: 12px; color: var(--text-muted); line-height: 1.5;">
+              Allow CourseHub to be installed from Chrome browser.
+            </p>
+
+            <div class="sim-toggle-row">
+              <span style="font-size: 13px; font-weight: 600;">Allow from this source</span>
+              <div class="sim-switch" id="simSwitch" onclick="toggleSimSwitch()">
+                <div class="sim-switch-thumb"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="sim-status-banner" id="simStatusBanner">
+            ✓ Permission Granted! CourseHub is 100% verified & safe.
+          </div>
+
+          <div style="margin-top: 20px; text-align: center;">
+            <a href="https://github.com/muhammad-junaid-ags-developer/CourseHub/releases/latest/download/CourseHub.apk" download="CourseHub.apk" class="nav-btn" style="display: inline-flex; width: 100%; justify-content: center;" onclick="handleDirectApkDownload(event)">
+              <span>📥</span> Download CourseHub.apk Now
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ Section -->
+  <section class="faq-section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">ANSWERS</span>
+        <h2 class="section-title">Frequently Asked Questions</h2>
+      </div>
+
+      <div class="faq-list">
+        <div class="faq-item spotlight-card" onclick="toggleFaq(this)">
+          <div class="faq-header">
+            <h4 class="faq-question">Is the CourseHub Android app really 100% free?</h4>
+            <svg class="faq-arrow" viewBox="0 0 24 24"><path fill="currentColor" d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/></svg>
+          </div>
+          <div class="faq-body">
+            Yes! During our public beta launch for Pakistani and global students, all current video lectures, project files, and assignments are completely free to explore.
+          </div>
+        </div>
+
+        <div class="faq-item spotlight-card" onclick="toggleFaq(this)">
+          <div class="faq-header">
+            <h4 class="faq-question">Why is it an APK download instead of Google Play?</h4>
+            <svg class="faq-arrow" viewBox="0 0 24 24"><path fill="currentColor" d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/></svg>
+          </div>
+          <div class="faq-body">
+            We are currently in direct beta testing with our early student cohort. The app is being published to the Google Play Store shortly, but you can get immediate free access right now!
+          </div>
+        </div>
+
+        <div class="faq-item spotlight-card" onclick="toggleFaq(this)">
+          <div class="faq-header">
+            <h4 class="faq-question">How does Easypaisa & JazzCash enrollment work?</h4>
+            <svg class="faq-arrow" viewBox="0 0 24 24"><path fill="currentColor" d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/></svg>
+          </div>
+          <div class="faq-body">
+            You can send your course fee via Easypaisa or JazzCash to our official number, and submit your Transaction ID and screenshot directly inside the app using the Android Photo Picker. An admin verifies it within a few hours.
+          </div>
+        </div>
+
+        <div class="faq-item spotlight-card" onclick="toggleFaq(this)">
+          <div class="faq-header">
+            <h4 class="faq-question">What Android version do I need?</h4>
+            <svg class="faq-arrow" viewBox="0 0 24 24"><path fill="currentColor" d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/></svg>
+          </div>
+          <div class="faq-body">
+            CourseHub runs smoothly on any smartphone running Android 8.0 (Oreo) or higher.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Final CTA -->
+  <section class="bottom-cta">
+    <div class="container">
+      <h2 class="section-title">Start Up-skilling Today</h2>
+      <p class="hero-subtitle" style="margin-bottom: 30px;">Join hundreds of students leveling up their digital career on CourseHub.</p>
+      <div style="display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;">
+        <a href="https://github.com/muhammad-junaid-ags-developer/CourseHub/releases/latest/download/CourseHub.apk" download="CourseHub.apk" class="btn-primary" onclick="handleDirectApkDownload(event)">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96zM17 13l-5 5-5-5h3V9h4v4h3z"/></svg>
+          Download Free APK Now
+        </a>
+        <button class="btn-secondary" onclick="openDownloadModal()">
+          <span>💬</span> Other Options
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-links">
+        <a href="PRIVACY_POLICY.html">Privacy Policy</a>
+        <a href="https://wa.me/923172414712?text=Hello%20CourseHub%20Support" target="_blank">Contact WhatsApp</a>
+        <a href="#scrollyTrack">3D Scrolly</a>
+        <a href="#features">Features</a>
+      </div>
+      <p>© 2026 CourseHub by <strong>Junaid AGS Developer</strong>. All rights reserved. Designed for Pakistani &amp; Global Self-Taught Learners.</p>
+      <p class="footer-tribute">
+        Built independently for students, by a student of <strong>AGS Schools Nazimabad</strong> — dedicated in gratitude to my parents and our humble, supportive Principal &amp; teacher, <strong>Sir Anees</strong>, whose encouragement inspires students to build and innovate.
+      </p>
+    </div>
+  </footer>
+
+  <!-- WhatsApp Floating Widget (Always Live) -->
+  <a href="https://wa.me/923172414712?text=Assalam-o-Alaikum!%20I%20want%20to%20learn%20more%20about%20CourseHub%20courses." 
+     class="whatsapp-float" 
+     target="_blank" 
+     rel="noopener"
+     aria-label="Chat on WhatsApp">
+    <svg style="width: 24px; height: 24px; fill: currentColor;" viewBox="0 0 24 24">
+      <path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2m.01 1.67c2.2 0 4.26.86 5.82 2.42a8.225 8.225 0 0 1 2.41 5.83c0 4.54-3.7 8.24-8.24 8.24-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.188 8.188 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24m4.52 11.66c-.25-.13-1.47-.72-1.7-.81-.23-.08-.39-.13-.56.13-.17.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.13-1.06-.39-2.03-1.25-.75-.67-1.26-1.5-1.41-1.75-.15-.25-.02-.39.11-.51.11-.11.25-.29.37-.44.13-.15.17-.25.25-.42.08-.17.04-.31-.02-.44-.06-.13-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.44.06-.67.31-.23.25-.88.86-.88 2.1s.9 2.43 1.03 2.6c.13.17 1.77 2.7 4.28 3.79.6.26 1.07.41 1.43.53.6.19 1.15.16 1.58.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.07.15-1.18-.06-.11-.23-.17-.48-.3"/>
+    </svg>
+    <span>WhatsApp Support</span>
+  </a>
+
+  <!-- ==========================================================================
+       DOWNLOAD HUB MODAL (100% Reliable Delivery & Fallback System)
+       ========================================================================== -->
+  <div class="download-modal-overlay" id="downloadModal" onclick="handleModalBackdropClick(event)">
+    <div class="download-modal-card">
+      <button class="modal-close-btn" onclick="closeDownloadModal()">✕</button>
+
+      <div class="modal-badge-row">
+        <span class="card-badge badge-green">✓ VERIFIED ANDROID RELEASE</span>
+        <span class="dynamic-modal-version" style="font-family: var(--font-mono); font-size: 11px; color: var(--text-muted);">v1.0.2 • ~32.0 MB</span>
+      </div>
+
+      <h3 class="modal-title">Get CourseHub for Android</h3>
+      <p class="modal-subtitle">
+        Choose your preferred download method below. All options deliver the official, virus-free application.
+      </p>
+
+      <div class="download-channel-group">
+        <!-- Option 1: Direct File Download -->
+        <a href="https://github.com/muhammad-junaid-ags-developer/CourseHub/releases/latest/download/CourseHub.apk" download="CourseHub.apk" class="channel-btn featured" onclick="trackDownloadEvent('direct_apk')">
+          <div class="channel-left">
+            <div class="channel-icon-circle" style="background: rgba(2, 132, 199, 0.3); color: #38bdf8;">
+              📥
+            </div>
+            <div class="channel-texts">
+              <span class="channel-title">Direct APK Download</span>
+              <span class="channel-desc">Fastest • Clean SHA-256 Verified • ~31 MB</span>
+            </div>
+          </div>
+          <span class="channel-action-badge" style="background: #0284c7; color: white;">Download</span>
+        </a>
+
+        <!-- Option 2: WhatsApp Direct Delivery (Most Popular in Pakistan!) -->
+        <a href="https://wa.me/923172414712?text=Assalam-o-Alaikum!%20Please%20send%20me%20the%20CourseHub%20Android%20APK%20file%20directly.%20Thank%20you!" 
+           target="_blank" 
+           rel="noopener" 
+           class="channel-btn whatsapp-direct" 
+           onclick="trackDownloadEvent('whatsapp_apk')">
+          <div class="channel-left">
+            <div class="channel-icon-circle" style="background: rgba(37, 211, 102, 0.25); color: #25D366;">
+              💬
+            </div>
+            <div class="channel-texts">
+              <span class="channel-title">Send APK to My WhatsApp</span>
+              <span class="channel-desc">Zero browser warnings • Install in 1 tap</span>
+            </div>
+          </div>
+          <span class="channel-action-badge" style="background: #25D366; color: black; font-weight: 800;">Instant</span>
+        </a>
+
+        <!-- Option 3: Fast Cloud Mirror -->
+        <a href="https://drive.google.com" id="cloudMirrorLink" target="_blank" rel="noopener" class="channel-btn" onclick="trackDownloadEvent('cloud_mirror')">
+          <div class="channel-left">
+            <div class="channel-icon-circle" style="background: rgba(255, 255, 255, 0.08); color: #ffffff;">
+              ☁️
+            </div>
+            <div class="channel-texts">
+              <span class="channel-title">Google Drive / Cloud Mirror</span>
+              <span class="channel-desc">High-speed global cloud mirror backup</span>
+            </div>
+          </div>
+          <span class="channel-action-badge">Open Mirror</span>
+        </a>
+
+        <!-- Option 4: Copy Direct Download Link -->
+        <div class="channel-btn" onclick="copyDownloadUrl()" style="cursor: pointer;">
+          <div class="channel-left">
+            <div class="channel-icon-circle" style="background: rgba(56, 189, 248, 0.15); color: #38bdf8;">
+              📋
+            </div>
+            <div class="channel-texts">
+              <span class="channel-title">Copy Direct APK Link</span>
+              <span class="channel-desc" id="directUrlSnippet">Copy full URL to clipboard</span>
+            </div>
+          </div>
+          <span class="channel-action-badge" id="copyBadge">Copy Link</span>
+        </div>
+      </div>
+
+      <!-- Option 5: Scan Real QR Code with Phone Camera -->
+      <div class="modal-qr-box">
+        <a href="https://github.com/muhammad-junaid-ags-developer/CourseHub/releases/latest/download/CourseHub.apk" 
+           class="modal-qr-link" 
+           target="_blank" 
+           rel="noopener" 
+           title="Click or scan to download CourseHub APK">
+          <!-- Scannable QR Code synced with current CourseHub APK Release URL -->
+          <img
+            id="modalQrImage"
+            class="modal-qr-svg"
+            src="https://api.qrserver.com/v1/create-qr-code/?size=296x296&margin=8&data=https%3A%2F%2Fgithub.com%2Fmuhammad-junaid-ags-developer%2FCourseHub%2Freleases%2Flatest%2Fdownload%2FCourseHub.apk"
+            alt="Official CourseHub Android APK Download QR Code"
+            loading="lazy"
+          />
+        </a>
+        <div class="qr-text-info">
+          <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 4px;">
+            <strong style="color: white; font-size: 14px;">Scan with Phone Camera</strong>
+            <span style="font-size: 10px; font-weight: 700; color: #38bdf8; background: rgba(56, 189, 248, 0.15); border: 1px solid rgba(56, 189, 248, 0.3); padding: 1px 6px; border-radius: 999px;">100% SCANNABLE</span>
+          </div>
+          <p style="margin: 0; line-height: 1.45;">Visiting from a laptop or desktop? Point your mobile phone camera or Google Lens at this code to download CourseHub APK directly to your device.</p>
+        </div>
+      </div>
+
+      <div class="modal-security-footer">
+        <span>🛡️ 100% Virus-Free & Safe</span>
+        <span>Android 8.0 to Android 15</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating Download Toast Notification -->
+  <div class="download-toast" id="downloadToast">
+    <span>⚡</span>
+    <span id="toastMessage">Downloading CourseHub.apk (31.2 MB)... Check your notification tray!</span>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 🌍 PERMANENT WORLDWIDE DISTRIBUTION CONFIG (FOR META ADS & PRODUCTION)
+    // =========================================================================
+    const APP_CONFIG = {
+      // 1. Permanent Worldwide CDN Link:
+      // When hosting permanently on GitHub Releases, Google Drive, or Cloudflare,
+      // paste your direct download URL here. If left as 'CourseHub.apk', it uses local/same-origin hosting.
+      APK_DOWNLOAD_URL: 'https://github.com/muhammad-junaid-ags-developer/CourseHub/releases/latest/download/CourseHub.apk',
+
+      // 2. High-Speed Cloud Mirror (e.g. Google Drive Direct / Cloudflare / Firebase)
+      CLOUD_MIRROR_URL: 'https://drive.google.com',
+
+      // 3. Official WhatsApp 1-Tap APK Delivery (For Pakistan & Emerging Markets)
+      WHATSAPP_SUPPORT_URL: 'https://wa.me/923172414712?text=Assalam-o-Alaikum!%20Please%20send%20me%20the%20CourseHub%20Android%20APK%20file%20directly.%20Thank%20you!'
+    };
+
+    function syncConfigUrls() {
+      // Synchronize all download links to APP_CONFIG
+      document.querySelectorAll('a[download="CourseHub.apk"]').forEach(link => {
+        link.href = APP_CONFIG.APK_DOWNLOAD_URL;
+      });
+      const qrLink = document.querySelector('.modal-qr-link');
+      if (qrLink) qrLink.href = APP_CONFIG.APK_DOWNLOAD_URL;
+      const qrImg = document.getElementById('modalQrImage');
+      if (qrImg) {
+        qrImg.src = 'https://api.qrserver.com/v1/create-qr-code/?size=296x296&margin=8&data=' + encodeURIComponent(APP_CONFIG.APK_DOWNLOAD_URL);
+      }
+      const mirror = document.getElementById('cloudMirrorLink');
+      if (mirror) mirror.href = APP_CONFIG.CLOUD_MIRROR_URL;
+    }
+    syncConfigUrls();
+
+    // Dynamically fetch and display latest release metadata from GitHub
+    async function autoFetchLatestGitHubRelease() {
+      try {
+        const response = await fetch('https://api.github.com/repos/muhammad-junaid-ags-developer/CourseHub/releases/latest');
+        if (!response.ok) return;
+        const data = await response.json();
+        const tagName = data.tag_name || 'v1.0.2';
+        const apkAsset = data.assets && data.assets.find(a => a.name.endsWith('.apk'));
+        const sizeMb = apkAsset ? (apkAsset.size / (1024 * 1024)).toFixed(1) + ' MB' : '32.0 MB';
+
+        // Update navbar version badge
+        document.querySelectorAll('.dynamic-app-version').forEach(el => {
+          el.textContent = tagName;
+        });
+        // Update hero badge
+        document.querySelectorAll('.dynamic-hero-version').forEach(el => {
+          el.textContent = 'Android ' + tagName + ' • 100% Free Access';
+        });
+        // Update modal version & size
+        document.querySelectorAll('.dynamic-modal-version').forEach(el => {
+          el.textContent = tagName + ' • ~' + sizeMb;
+        });
+        document.querySelectorAll('.dynamic-channel-desc').forEach(el => {
+          el.textContent = 'Fastest • Clean SHA-256 Verified • ~' + sizeMb;
+        });
+
+        if (apkAsset && apkAsset.browser_download_url) {
+          APP_CONFIG.APK_DOWNLOAD_URL = apkAsset.browser_download_url;
+          syncConfigUrls();
+        }
+      } catch (err) {
+        console.warn('Auto release detection fallback active:', err);
+      }
+    }
+    autoFetchLatestGitHubRelease();
+
+    // =========================================================================
+    // 1. Meta Pixel & Analytics Event Tracking
+    // =========================================================================
+    function trackDownloadClick() {
+      if (typeof fbq !== 'undefined') {
+        fbq('track', 'Lead', {
+          content_name: 'CourseHub APK Download'
+        });
+      }
+      console.log('CourseHub APK download initiated');
+    }
+
+    function trackDownloadEvent(channel) {
+      if (typeof fbq !== 'undefined') {
+        fbq('track', 'Lead', {
+          content_name: 'CourseHub APK Download: ' + channel
+        });
+      }
+      console.log('Download triggered channel:', channel);
+    }
+
+    // =========================================================================
+    // 2. Download Hub & Toast Handlers (100% Fix for APK Download & Sharing)
+    // =========================================================================
+    const downloadModal = document.getElementById('downloadModal');
+    let toastTimeout = null;
+
+    function showToast(msg) {
+      const toast = document.getElementById('downloadToast');
+      const text = document.getElementById('toastMessage');
+      if (toast && text) {
+        text.textContent = msg;
+        toast.classList.add('show');
+        if (toastTimeout) clearTimeout(toastTimeout);
+        toastTimeout = setTimeout(() => {
+          toast.classList.remove('show');
+        }, 5500);
+      }
+    }
+
+    function handleDirectApkDownload(e) {
+      trackDownloadClick();
+      showToast('📥 Downloading CourseHub.apk (31.2 MB)... Check your downloads or notification bar!');
+
+      // If user opened index.html from a local folder (file:/// protocol)
+      if (window.location.protocol === 'file:') {
+        setTimeout(() => {
+          showToast('💡 Running locally: If CourseHub.apk is not in your folder, use WhatsApp or Cloud Mirror.');
+          openDownloadModal();
+        }, 1800);
+      }
+    }
+
+    function copyDownloadUrl() {
+      let fullUrl = APP_CONFIG.APK_DOWNLOAD_URL;
+      if (fullUrl === 'CourseHub.apk') {
+        fullUrl = (window.location.protocol === 'file:' 
+          ? 'https://ais-dev-7l6ep7nax4kcrbxr5dmkvr-364685056480.asia-southeast1.run.app/CourseHub.apk'
+          : window.location.origin + '/CourseHub.apk');
+      }
+
+      navigator.clipboard.writeText(fullUrl).then(() => {
+        const badge = document.getElementById('copyBadge');
+        if (badge) badge.textContent = '✓ Copied!';
+        showToast('✓ Direct APK download URL copied to clipboard: ' + fullUrl);
+        setTimeout(() => {
+          if (badge) badge.textContent = 'Copy Link';
+        }, 3000);
+      }).catch(() => {
+        prompt('Copy direct APK download link:', fullUrl);
+      });
+    }
+
+    function openDownloadModal() {
+      trackDownloadClick();
+      if (downloadModal) {
+        downloadModal.classList.add('active');
+        document.body.style.overflow = 'hidden';
+      }
+    }
+
+    function closeDownloadModal() {
+      if (downloadModal) {
+        downloadModal.classList.remove('active');
+        document.body.style.overflow = '';
+      }
+    }
+
+    function handleModalBackdropClick(e) {
+      if (e.target === downloadModal) {
+        closeDownloadModal();
+      }
+    }
+
+    // ESC key closes modal
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && downloadModal && downloadModal.classList.contains('active')) {
+        closeDownloadModal();
+      }
+    });
+
+    // =========================================================================
+    // 3. Global Ambient Cursor Spotlight
+    // =========================================================================
+    const cursorSpotlight = document.getElementById('cursorSpotlight');
+    const cards = document.querySelectorAll('.spotlight-card');
+
+    document.addEventListener('pointermove', (e) => {
+      if (cursorSpotlight) {
+        cursorSpotlight.style.transform = `translate(${e.clientX}px, ${e.clientY}px) translate(-50%, -50%)`;
+      }
+      cards.forEach(card => {
+        const rect = card.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        card.style.setProperty('--mouse-x', `${x}px`);
+        card.style.setProperty('--mouse-y', `${y}px`);
+      });
+    });
+
+    // =========================================================================
+    // 4. MINIMALIST & OPTIMIZED SCROLL-DRIVEN SHOWCASE
+    // =========================================================================
+    const scrollyTrack = document.getElementById('scrollyTrack');
+    const scrollyPhone = document.getElementById('scrollyPhone');
+    const phoneScreen1 = document.getElementById('phoneScreen1');
+    const phoneScreen2 = document.getElementById('phoneScreen2');
+    const phoneScreen3 = document.getElementById('phoneScreen3');
+    
+    const stepCard1 = document.getElementById('stepCard1');
+    const stepCard2 = document.getElementById('stepCard2');
+    const stepCard3 = document.getElementById('stepCard3');
+
+    const mobileStepPill = document.getElementById('mobileStepPill');
+    const mDot1 = document.getElementById('mDot1');
+    const mDot2 = document.getElementById('mDot2');
+    const mDot3 = document.getElementById('mDot3');
+
+    function jumpToChapter(targetProgress) {
+      if (!scrollyTrack) return;
+      const trackRect = scrollyTrack.getBoundingClientRect();
+      const currentScrollY = window.pageYOffset || document.documentElement.scrollTop;
+      const trackTop = trackRect.top + currentScrollY;
+      const vh = window.innerHeight || document.documentElement.clientHeight || 800;
+      const trackHeight = Math.max(1, scrollyTrack.offsetHeight - vh);
+      const targetScrollY = trackTop + (trackHeight * targetProgress);
+      window.scrollTo({
+        top: targetScrollY,
+        behavior: 'smooth'
+      });
+    }
+
+    let isScrollyTicking = false;
+    let currentStep = -1;
+
+    function updateScrollytelling() {
+      if (!scrollyTrack) return;
+      try {
+        const rect = scrollyTrack.getBoundingClientRect();
+        const vh = window.innerHeight || document.documentElement.clientHeight || 800;
+        const totalDist = Math.max(1, scrollyTrack.offsetHeight - vh);
+        
+        // Progress 0.0 to 1.0 clamped
+        let progress = -rect.top / totalDist;
+        if (isNaN(progress)) progress = 0;
+        progress = Math.max(0, Math.min(1, progress));
+
+        const isMobile = window.innerWidth <= 860;
+
+        // Determine step index (0, 1, or 2)
+        let activeIdx = 0;
+        if (progress < 0.35) {
+          activeIdx = 0;
+        } else if (progress < 0.70) {
+          activeIdx = 1;
+        } else {
+          activeIdx = 2;
+        }
+
+        // Only update DOM classes when step changes
+        if (activeIdx !== currentStep) {
+          currentStep = activeIdx;
+
+          // Toggle phone screens
+          const screens = [phoneScreen1, phoneScreen2, phoneScreen3];
+          screens.forEach((screen, idx) => {
+            if (screen) {
+              if (idx === activeIdx) {
+                screen.classList.add('active');
+              } else {
+                screen.classList.remove('active');
+              }
+            }
+          });
+
+          // Toggle desktop narrative step cards
+          const stepCards = [stepCard1, stepCard2, stepCard3];
+          stepCards.forEach((card, idx) => {
+            if (card) {
+              if (idx === activeIdx) {
+                card.classList.add('active');
+              } else {
+                card.classList.remove('active');
+              }
+            }
+          });
+
+          // Toggle mobile indicators
+          const mDots = [mDot1, mDot2, mDot3];
+          mDots.forEach((dot, idx) => {
+            if (dot) {
+              if (idx === activeIdx) {
+                dot.classList.add('active');
+              } else {
+                dot.classList.remove('active');
+              }
+            }
+          });
+
+          if (mobileStepPill) {
+            if (activeIdx === 0) mobileStepPill.textContent = '01 // ROADMAPS';
+            else if (activeIdx === 1) mobileStepPill.textContent = '02 // OFFLINE CACHE';
+            else mobileStepPill.textContent = '03 // VERIFIED APK';
+          }
+        }
+
+        // Subtle, elegant 3D tilt on desktop based on scroll progress
+        if (!isMobile && scrollyPhone) {
+          const rotY = -8 + (progress * 14); // -8deg to +6deg
+          const rotX = 4 - (progress * 6);   // 4deg to -2deg
+          scrollyPhone.style.transform = `rotateY(${rotY.toFixed(2)}deg) rotateX(${rotX.toFixed(2)}deg)`;
+        } else if (scrollyPhone) {
+          scrollyPhone.style.transform = 'none';
+        }
+
+      } finally {
+        isScrollyTicking = false;
+      }
+    }
+
+    window.addEventListener('scroll', () => {
+      if (!isScrollyTicking) {
+        requestAnimationFrame(updateScrollytelling);
+        isScrollyTicking = true;
+      }
+    }, { passive: true });
+
+    window.addEventListener('touchmove', () => {
+      if (!isScrollyTicking) {
+        requestAnimationFrame(updateScrollytelling);
+        isScrollyTicking = true;
+      }
+    }, { passive: true });
+
+    window.addEventListener('resize', () => {
+      updateScrollytelling();
+    });
+
+    // Anchor smooth scroll handling
+    document.querySelectorAll('a[href="#scrollyTrack"]').forEach(link => {
+      link.addEventListener('click', (e) => {
+        e.preventDefault();
+        if (!scrollyTrack) return;
+        const currentScrollY = window.pageYOffset || document.documentElement.scrollTop;
+        const trackTop = scrollyTrack.getBoundingClientRect().top + currentScrollY;
+        window.scrollTo({
+          top: trackTop,
+          behavior: 'smooth'
+        });
+      });
+    });
+
+    // Initial trigger
+    updateScrollytelling();
+
+    // =========================================================================
+    // 5. Interactive APK Install Simulator Switch
+    // =========================================================================
+    let isSwitchOn = false;
+    function toggleSimSwitch() {
+      isSwitchOn = !isSwitchOn;
+      const sw = document.getElementById('simSwitch');
+      const banner = document.getElementById('simStatusBanner');
+      if (isSwitchOn) {
+        sw.classList.add('active');
+        banner.classList.add('visible');
+      } else {
+        sw.classList.remove('active');
+        banner.classList.remove('visible');
+      }
+    }
+
+    // =========================================================================
+    // 6. Accordion FAQ
+    // =========================================================================
+    function toggleFaq(item) {
+      const wasOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item').forEach(el => el.classList.remove('open'));
+      if (!wasOpen) {
+        item.classList.add('open');
+      }
+    }
+  </script>
+</body>
+</html>

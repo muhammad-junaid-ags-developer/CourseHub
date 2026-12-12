@@ -1,0 +1,246 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "CourseHub learner or administrator profile synchronized with Firestore.",
+      "type": "object",
+      "properties": {
+        "authUid": { "type": "string", "description": "Firebase Auth UID of the owning Google account." },
+        "username": { "type": "string", "description": "Display username of the account." },
+        "passwordHash": { "type": "string", "description": "Credential marker or local password hash." },
+        "userId": { "type": "string", "description": "Stable CourseHub student ID (e.g., CH-G-12345)." },
+        "email": { "type": "string", "description": "Verified email address." },
+        "email_lowercase": { "type": "string", "description": "Lowercase email address for indexed lookup." },
+        "isAdmin": { "type": "boolean", "description": "Administrator privilege flag." },
+        "createdAt": { "type": "integer", "description": "Account creation epoch milliseconds." },
+        "isEmailVerified": { "type": "boolean", "description": "Whether the account email is verified." },
+        "isAccountDisabled": { "type": "boolean", "description": "Whether the account is currently disabled." },
+        "lastReminderAt": { "type": "integer", "description": "Epoch milliseconds of last email verification reminder." },
+        "interests": { "type": "string", "description": "Comma-separated learner interests from onboarding." },
+        "grindField": { "type": "string", "description": "Primary learning track or grind focus." },
+        "experienceLevel": { "type": "string", "description": "Self-reported experience level." },
+        "hasCompletedOnboarding": { "type": "boolean", "description": "Whether onboarding survey is completed." },
+        "deletionRequestedAt": { "type": "integer", "description": "Epoch milliseconds when 3-day deletion grace period started (0 if none)." },
+        "deletionGraceEndsAt": { "type": "integer", "description": "Epoch milliseconds when scheduled account deletion executes (0 if none)." },
+        "deletionEmailsSentDays": { "type": "integer", "description": "Number of daily deletion warning emails dispatched (0 to 3)." },
+        "lastDeletionEmailSentAt": { "type": "integer", "description": "Epoch milliseconds of the last deletion warning email sent." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp (FieldValue.serverTimestamp())." }
+      },
+      "required": ["authUid", "username", "userId", "email", "isAdmin", "createdAt", "updatedAt"]
+    },
+    "Course": {
+      "title": "Course",
+      "description": "Course catalog item managed by CourseHub administrators.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "Sanitized unique course identifier." },
+        "title": { "type": "string", "description": "Course title." },
+        "category": { "type": "string", "description": "Course category." },
+        "subtitle": { "type": "string", "description": "Short subtitle." },
+        "description": { "type": "string", "description": "Full course description." },
+        "instructor": { "type": "string", "description": "Instructor name." },
+        "duration": { "type": "string", "description": "Duration label." },
+        "level": { "type": "string", "description": "Target skill level." },
+        "price": { "type": "string", "description": "Formatted payable price." },
+        "originalPrice": { "type": "string", "description": "Formatted original price before discount." },
+        "rating": { "type": "number", "description": "Average rating (0.0 to 5.0)." },
+        "reviewCount": { "type": "integer", "description": "Total number of reviews." },
+        "enrolledStudents": { "type": "string", "description": "Display count of enrolled students." },
+        "colorHex": { "type": "integer", "description": "Theme accent color integer." },
+        "drawableName": { "type": "string", "description": "Preset drawable identifier." },
+        "accessUrl": { "type": "string", "description": "Course classroom or meeting URL." },
+        "summary": { "type": "string", "description": "Course overview summary." },
+        "objectives": { "type": "string", "description": "Course learning objectives." },
+        "whatYouWillLearn": { "type": "string", "description": "Curriculum highlights." },
+        "imageUrls": { "type": "string", "description": "Delimited image URLs or compressed data URLs." },
+        "createdAt": { "type": "integer", "description": "Creation epoch milliseconds." },
+        "isActive": { "type": "boolean", "description": "Whether the course is active in the catalog." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp (FieldValue.serverTimestamp())." }
+      },
+      "required": ["id", "title", "category", "price", "isActive", "updatedAt"]
+    },
+    "Enrollment": {
+      "title": "Enrollment",
+      "description": "Student course enrollment and payment verification record.",
+      "type": "object",
+      "properties": {
+        "authUid": { "type": "string", "description": "Firebase Auth UID of the enrolling student." },
+        "id": { "type": "integer", "description": "Local Room row ID." },
+        "username": { "type": "string", "description": "Student username." },
+        "userId": { "type": "string", "description": "Student CourseHub ID." },
+        "userEmail": { "type": "string", "description": "Student email address." },
+        "courseId": { "type": "integer", "description": "Numeric course hash ID." },
+        "courseTitle": { "type": "string", "description": "Enrolled course title." },
+        "price": { "type": "string", "description": "Paid amount." },
+        "paymentMethod": { "type": "string", "description": "Payment method used (e.g., EasyPaisa)." },
+        "transactionId": { "type": "string", "description": "Payment transaction reference ID." },
+        "enrolledAt": { "type": "integer", "description": "Enrollment submission epoch milliseconds." },
+        "status": { "type": "string", "enum": ["Pending", "Accepted", "Rejected"], "description": "Verification status." },
+        "receiptImage": { "type": "string", "description": "Compressed Base64 payment receipt image or empty string." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp (FieldValue.serverTimestamp())." }
+      },
+      "required": ["authUid", "username", "userId", "courseTitle", "price", "paymentMethod", "enrolledAt", "status", "updatedAt"]
+    },
+    "Review": {
+      "title": "Review",
+      "description": "Student review for a course.",
+      "type": "object",
+      "properties": {
+        "authUid": { "type": "string", "description": "Firebase Auth UID of the review author." },
+        "id": { "type": "integer", "description": "Local Room review ID." },
+        "courseId": { "type": "string", "description": "Reviewed course ID." },
+        "authorName": { "type": "string", "description": "Display name of reviewer." },
+        "role": { "type": "string", "description": "Reviewer role label." },
+        "rating": { "type": "number", "description": "Star rating from 1.0 to 5.0." },
+        "comment": { "type": "string", "description": "Review text." },
+        "timestamp": { "type": "integer", "description": "Review creation epoch milliseconds." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp (FieldValue.serverTimestamp())." }
+      },
+      "required": ["authUid", "courseId", "authorName", "rating", "comment", "timestamp", "createdAt"]
+    },
+    "PromoCode": {
+      "title": "PromoCode",
+      "description": "Promotional discount code and redemption tracking.",
+      "type": "object",
+      "properties": {
+        "code": { "type": "string", "description": "Uppercase promo code string." },
+        "discountType": { "type": "string", "enum": ["PERCENT", "FIXED"], "description": "Discount calculation type." },
+        "discountValue": { "type": "number", "description": "Percentage or fixed discount amount." },
+        "maxTotalUses": { "type": "integer", "description": "Maximum allowed redemptions." },
+        "currentUses": { "type": "integer", "description": "Current redemption count." },
+        "active": { "type": "boolean", "description": "Whether the promo code is active." },
+        "usedBy": { "type": "array", "description": "List of user IDs that redeemed this promo code." },
+        "createdAt": { "type": "integer", "description": "Creation epoch milliseconds." },
+        "expiresAt": { "type": "integer", "description": "Expiration epoch milliseconds (0 if never expires)." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp (FieldValue.serverTimestamp())." }
+      },
+      "required": ["code", "discountType", "discountValue", "maxTotalUses", "currentUses", "active", "usedBy", "createdAt", "updatedAt"]
+    },
+    "CourseRequest": {
+      "title": "CourseRequest",
+      "description": "Student request for a new course topic.",
+      "type": "object",
+      "properties": {
+        "authUid": { "type": "string", "description": "Firebase Auth UID of the requesting student." },
+        "id": { "type": "string", "description": "Sanitized request ID." },
+        "username": { "type": "string", "description": "Requesting student's username." },
+        "username_lowercase": { "type": "string", "description": "Lowercase username." },
+        "userId": { "type": "string", "description": "Student CourseHub ID." },
+        "userEmail": { "type": "string", "description": "Student email address." },
+        "requestedTitle": { "type": "string", "description": "Requested course title." },
+        "details": { "type": "string", "description": "Detailed request description." },
+        "preferredLevel": { "type": "string", "description": "Preferred difficulty level." },
+        "status": { "type": "string", "description": "Review status (e.g., Under Review, Planned, Added, Declined)." },
+        "createdAt": { "type": "integer", "description": "Request submission epoch milliseconds." },
+        "adminNotes": { "type": "string", "description": "Optional notes from administrator." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp (FieldValue.serverTimestamp())." }
+      },
+      "required": ["authUid", "id", "username", "userId", "requestedTitle", "preferredLevel", "status", "createdAt", "updatedAt"]
+    },
+    "AppUpdate": {
+      "title": "AppUpdate",
+      "description": "Latest app release announcement published by administrators.",
+      "type": "object",
+      "properties": {
+        "versionName": { "type": "string", "description": "Human-readable version name." },
+        "versionCode": { "type": "integer", "description": "Numeric version code." },
+        "title": { "type": "string", "description": "Release headline." },
+        "releaseNotes": { "type": "string", "description": "Release changelog." },
+        "releaseUrl": { "type": "string", "description": "Release download URL." },
+        "timestamp": { "type": "integer", "description": "Announcement epoch milliseconds." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp (FieldValue.serverTimestamp())." }
+      },
+      "required": ["versionName", "versionCode", "title", "releaseNotes", "releaseUrl", "timestamp", "updatedAt"]
+    },
+    "OtpRecord": {
+      "title": "OtpRecord",
+      "description": "One-time verification code record for account email verification or password reset.",
+      "type": "object",
+      "properties": {
+        "authUid": { "type": "string", "description": "Firebase Auth UID of the requesting user." },
+        "email": { "type": "string", "description": "Target lowercase email address." },
+        "username": { "type": "string", "description": "Associated username." },
+        "otpCode": { "type": "string", "description": "6-digit verification code." },
+        "createdAt": { "type": "integer", "description": "Creation epoch milliseconds." },
+        "expiresAt": { "type": "integer", "description": "Expiration epoch milliseconds." },
+        "verified": { "type": "boolean", "description": "Whether the OTP was verified." },
+        "used": { "type": "boolean", "description": "Whether the OTP was consumed." },
+        "usedAt": { "type": "integer", "description": "Consumption epoch milliseconds." },
+        "attempts": { "type": "integer", "description": "Failed verification attempts." },
+        "sentViaBrevo": { "type": "boolean", "description": "Whether the OTP was dispatched via Brevo SMTP." }
+      },
+      "required": ["authUid", "email", "username", "otpCode", "createdAt", "expiresAt", "verified", "used", "attempts"]
+    },
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Trusted administrator role lookup document keyed by Firebase Auth UID.",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "description": "Verified administrator email." },
+        "grantedAt": { "type": "string", "format": "date-time", "description": "Server timestamp when admin access was granted." }
+      },
+      "required": ["email"]
+    },
+    "CoachMessage": {
+      "title": "CoachMessage",
+      "description": "AI Study Coach chat message persisted per authenticated account.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "Sanitized unique message ID (UUID)." },
+        "authUid": { "type": "string", "description": "Firebase Auth UID of the owning account." },
+        "sender": { "type": "string", "enum": ["USER", "COACH"], "description": "Message author role." },
+        "text": { "type": "string", "description": "Message body content." },
+        "timestamp": { "type": "integer", "description": "Client message timestamp in epoch milliseconds." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server creation timestamp (FieldValue.serverTimestamp())." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server update timestamp (FieldValue.serverTimestamp())." }
+      },
+      "required": ["id", "authUid", "sender", "text", "timestamp", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "Learner and admin accounts, isolated by authUid or admin."
+    },
+    "/courses/{courseId}": {
+      "schema": "Course",
+      "description": "Published CourseHub courses readable by signed-in users and writable by admins."
+    },
+    "/enrollments/{enrollmentId}": {
+      "schema": "Enrollment",
+      "description": "Student enrollment applications isolated to owner authUid and admins."
+    },
+    "/reviews/{reviewId}": {
+      "schema": "Review",
+      "description": "Course reviews readable by signed-in users and owned by review author or admins."
+    },
+    "/promo_codes/{promoCode}": {
+      "schema": "PromoCode",
+      "description": "Promo codes readable individually by signed-in users and managed by admins."
+    },
+    "/course_requests/{requestId}": {
+      "schema": "CourseRequest",
+      "description": "Course topic requests isolated to owner authUid and admins."
+    },
+    "/app_updates/{updateId}": {
+      "schema": "AppUpdate",
+      "description": "App update announcements readable by signed-in users and writable by admins."
+    },
+    "/password_reset_otps/{emailKey}": {
+      "schema": "OtpRecord",
+      "description": "Password reset OTP records isolated to owner authUid and admins."
+    },
+    "/email_verification_otps/{emailKey}": {
+      "schema": "OtpRecord",
+      "description": "Email verification OTP records isolated to owner authUid and admins."
+    },
+    "/admins/{adminUid}": {
+      "schema": "AdminRecord",
+      "description": "Read-only admin registry documents."
+    },
+    "/coach_chats/{userId}/messages/{messageId}": {
+      "schema": "CoachMessage",
+      "description": "Private AI Study Coach chat history scoped strictly to the owning account UID."
+    }
+  }
+}

@@ -1,0 +1,161 @@
+name: Notify Users on APK Release
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      version_tag:
+        description: "Version tag (e.g. v1.0.3). Leave blank to read from app/build.gradle.kts"
+        required: false
+      version_code:
+        description: "Numeric versionCode (e.g. 4). Leave blank to read from app/build.gradle.kts"
+        required: false
+      title:
+        description: "Notification headline"
+        required: false
+        default: "CourseHub Update Available"
+      release_notes:
+        description: "Release changelog notes"
+        required: false
+        default: "A new version of CourseHub is ready to download."
+      release_url:
+        description: "Direct APK or GitHub Release URL"
+        required: false
+
+jobs:
+  notify-app-update:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Install Firebase Admin SDK
+        run: npm install --no-save firebase-admin
+
+      - name: Update Firestore & Send FCM Push Notification
+        env:
+          FIREBASE_SERVICE_ACCOUNT_JSON: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_JSON }}
+          EVENT_NAME: ${{ github.event_name }}
+          RELEASE_TAG: ${{ github.event.release.tag_name }}
+          RELEASE_NAME: ${{ github.event.release.name }}
+          RELEASE_BODY: ${{ github.event.release.body }}
+          RELEASE_HTML_URL: ${{ github.event.release.html_url }}
+          RELEASE_ASSETS_JSON: ${{ toJson(github.event.release.assets) }}
+          INPUT_VERSION_TAG: ${{ github.event.inputs.version_tag }}
+          INPUT_VERSION_CODE: ${{ github.event.inputs.version_code }}
+          INPUT_TITLE: ${{ github.event.inputs.title }}
+          INPUT_RELEASE_NOTES: ${{ github.event.inputs.release_notes }}
+          INPUT_RELEASE_URL: ${{ github.event.inputs.release_url }}
+        run: |
+          node - <<'EOF'
+          const fs = require("node:fs");
+          const { initializeApp, cert } = require("firebase-admin/app");
+          const { getFirestore, FieldValue } = require("firebase-admin/firestore");
+          const { getMessaging } = require("firebase-admin/messaging");
+
+          const rawSa = process.env.FIREBASE_SERVICE_ACCOUNT_JSON;
+          if (!rawSa || !rawSa.trim()) {
+            throw new Error("Missing FIREBASE_SERVICE_ACCOUNT_JSON repository secret.");
+          }
+
+          const gradleText = fs.readFileSync("app/build.gradle.kts", "utf8");
+          const gradleCodeMatch = gradleText.match(/versionCode\s*=\s*(\d+)/);
+          const gradleNameMatch = gradleText.match(/versionName\s*=\s*"([^"]+)"/);
+          const gradleCode = gradleCodeMatch ? parseInt(gradleCodeMatch[1], 10) : 1;
+          const gradleName = gradleNameMatch ? gradleNameMatch[1] : "1.0.0";
+
+          let assets = [];
+          try {
+            assets = JSON.parse(process.env.RELEASE_ASSETS_JSON || "[]");
+          } catch (_) {
+            assets = [];
+          }
+          const apkAsset = Array.isArray(assets)
+            ? assets.find((a) => typeof a?.name === "string" && a.name.toLowerCase().endsWith(".apk"))
+            : null;
+
+          const versionNameRaw =
+            (process.env.INPUT_VERSION_TAG || "").trim() ||
+            (process.env.RELEASE_TAG || "").trim() ||
+            `v${gradleName}`;
+          const versionName = versionNameRaw.slice(0, 32);
+
+          const parsedInputCode = parseInt((process.env.INPUT_VERSION_CODE || "").trim(), 10);
+          const versionCode = Number.isFinite(parsedInputCode) && parsedInputCode > 0
+            ? parsedInputCode
+            : gradleCode;
+
+          const title = (
+            (process.env.INPUT_TITLE || "").trim() ||
+            (process.env.RELEASE_NAME || "").trim() ||
+            "CourseHub Update Available"
+          ).slice(0, 150);
+
+          const releaseNotes = (
+            (process.env.INPUT_RELEASE_NOTES || "").trim() ||
+            (process.env.RELEASE_BODY || "").trim() ||
+            "A new version of CourseHub has been released. Tap to download the latest APK."
+          ).slice(0, 3000);
+
+          const defaultUrl = "https://github.com/muhammad-junaid-ags-developer/CourseHub/releases";
+          const releaseUrl = (
+            (process.env.INPUT_RELEASE_URL || "").trim() ||
+            (apkAsset?.browser_download_url || "").trim() ||
+            (process.env.RELEASE_HTML_URL || "").trim() ||
+            defaultUrl
+          ).slice(0, 500);
+
+          const timestamp = Date.now();
+          const serviceAccount = JSON.parse(rawSa);
+          const app = initializeApp({ credential: cert(serviceAccount) });
+
+          const DATABASE_ID = "ai-studio-android-remixrem-dd4ff08b-cb85-4c4e-ac2f-c00599130d44";
+          const db = getFirestore(app, DATABASE_ID);
+
+          (async () => {
+            // 1. Update Firestore so offline-to-online WorkManager & in-app dialog stay in sync
+            await db.collection("app_updates").doc("latest").set(
+              {
+                versionName,
+                versionCode,
+                title,
+                releaseNotes,
+                releaseUrl,
+                timestamp,
+                updatedAt: FieldValue.serverTimestamp(),
+              },
+              { merge: true }
+            );
+
+            // 2. Send real-time high-priority FCM data push to all subscribed devices
+            const messageId = await getMessaging(app).send({
+              topic: "app_updates",
+              android: {
+                priority: "high",
+                ttl: 7 * 24 * 60 * 60 * 1000,
+              },
+              data: {
+                type: "app_update",
+                versionName,
+                versionCode: String(versionCode),
+                title,
+                releaseNotes,
+                releaseUrl,
+                timestamp: String(timestamp),
+              },
+            });
+
+            console.log(
+              `Synced Firestore app_updates/latest and sent FCM push (${messageId}) for ${versionName} (Build ${versionCode}) -> ${releaseUrl}`
+            );
+          })().catch((err) => {
+            console.error("Failed to dispatch release notification:", err);
+            process.exit(1);
+          });
+          EOF

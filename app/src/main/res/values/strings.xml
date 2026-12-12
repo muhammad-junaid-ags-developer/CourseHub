@@ -1,0 +1,17 @@
+<resources>
+    <string name="app_name">CourseHub</string>
+    <string name="hero_headline">Explore Available Courses</string>
+    <string name="hero_subheadline">Browse courses synced in real time, track your learning focus, and request new topics.</string>
+    <string name="explore_courses_btn">Explore Courses</string>
+    <string name="browse_catalog_btn">Browse Catalog</string>
+    <string name="featured_categories_title">Available Courses</string>
+    <string name="ready_to_start_title">Start Learning</string>
+    <string name="ready_to_start_sub">Sign in to enroll in available courses and sync your learning preferences.</string>
+    <string name="personalization_account_note_prefix">Note: It\'s best to </string>
+    <string name="personalization_account_note_login">login</string>
+    <string name="personalization_account_note_middle"> or </string>
+    <string name="personalization_account_note_signup">create an account</string>
+    <string name="personalization_account_note_suffix"> to save your preferences permanently and avoid any further popups.</string>
+    <!-- UI Sync Trigger -->
+</resources>
+

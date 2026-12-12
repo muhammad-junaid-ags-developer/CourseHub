@@ -1,0 +1,502 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Global Safety Net (Default-Deny Catch-All)
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // --- GLOBAL HELPERS ---
+    function isValidId(id) {
+      return id is string && id.size() > 0 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return isSignedIn() &&
+        'email_verified' in request.auth.token &&
+        'email' in request.auth.token &&
+        request.auth.token.email_verified == true &&
+        request.auth.token.email.lower() == 'junaidallied6@gmail.com';
+    }
+
+    function isMasterOwnerUserDoc(data) {
+      return 'email' in data &&
+        data.email is string &&
+        data.email.lower() == 'junaidallied6@gmail.com' &&
+        (
+          ('passwordHash' in data && data.passwordHash == 'GOOGLE_AUTH_TOKEN') ||
+          ('userId' in data && data.userId is string && data.userId.matches('^CH-G-.*'))
+        );
+    }
+
+    // --- ENTITY VALIDATION HELPERS ---
+
+    function isValidUser(data) {
+      return data.authUid is string && data.authUid.size() > 0 && data.authUid.size() <= 128 &&
+             data.username is string && data.username.size() > 0 && data.username.size() <= 100 &&
+             (!('passwordHash' in data) || (data.passwordHash is string && data.passwordHash.size() <= 256)) &&
+             data.userId is string && data.userId.size() > 0 && data.userId.size() <= 64 &&
+             data.email is string && data.email.size() <= 256 &&
+             (!('email_lowercase' in data) || (data.email_lowercase is string && data.email_lowercase.size() <= 256)) &&
+             data.isAdmin is bool &&
+             data.createdAt is int && data.createdAt >= 0 &&
+             (!('isEmailVerified' in data) || data.isEmailVerified is bool) &&
+             (!('isAccountDisabled' in data) || data.isAccountDisabled is bool) &&
+             (!('lastReminderAt' in data) || (data.lastReminderAt is int && data.lastReminderAt >= 0)) &&
+             (!('interests' in data) || (data.interests is string && data.interests.size() <= 500)) &&
+             (!('grindField' in data) || (data.grindField is string && data.grindField.size() <= 200)) &&
+             (!('experienceLevel' in data) || (data.experienceLevel is string && data.experienceLevel.size() <= 100)) &&
+             (!('hasCompletedOnboarding' in data) || data.hasCompletedOnboarding is bool) &&
+             (!('deletionRequestedAt' in data) || (data.deletionRequestedAt is int && data.deletionRequestedAt >= 0)) &&
+             (!('deletionGraceEndsAt' in data) || (data.deletionGraceEndsAt is int && data.deletionGraceEndsAt >= 0)) &&
+             (!('deletionEmailsSentDays' in data) || (data.deletionEmailsSentDays is int && data.deletionEmailsSentDays >= 0 && data.deletionEmailsSentDays <= 10)) &&
+             (!('lastDeletionEmailSentAt' in data) || (data.lastDeletionEmailSentAt is int && data.lastDeletionEmailSentAt >= 0)) &&
+             data.updatedAt is timestamp && data.updatedAt <= request.time;
+    }
+
+    function isValidCourse(data) {
+      return data.id is string && data.id.size() > 0 && data.id.size() <= 128 &&
+             data.title is string && data.title.size() > 0 && data.title.size() <= 200 &&
+             data.category is string && data.category.size() > 0 && data.category.size() <= 100 &&
+             (!('subtitle' in data) || (data.subtitle is string && data.subtitle.size() <= 300)) &&
+             (!('description' in data) || (data.description is string && data.description.size() <= 5000)) &&
+             (!('instructor' in data) || (data.instructor is string && data.instructor.size() <= 150)) &&
+             (!('duration' in data) || (data.duration is string && data.duration.size() <= 100)) &&
+             (!('level' in data) || (data.level is string && data.level.size() <= 100)) &&
+             data.price is string && data.price.size() > 0 && data.price.size() <= 64 &&
+             (!('originalPrice' in data) || (data.originalPrice is string && data.originalPrice.size() <= 64)) &&
+             (!('rating' in data) || (data.rating is number && data.rating >= 0 && data.rating <= 5)) &&
+             (!('reviewCount' in data) || (data.reviewCount is int && data.reviewCount >= 0)) &&
+             (!('enrolledStudents' in data) || (data.enrolledStudents is string && data.enrolledStudents.size() <= 64)) &&
+             (!('colorHex' in data) || data.colorHex is int) &&
+             (!('drawableName' in data) || (data.drawableName is string && data.drawableName.size() <= 100)) &&
+             (!('accessUrl' in data) || (data.accessUrl is string && data.accessUrl.size() <= 1000)) &&
+             (!('summary' in data) || (data.summary is string && data.summary.size() <= 3000)) &&
+             (!('objectives' in data) || (data.objectives is string && data.objectives.size() <= 5000)) &&
+             (!('whatYouWillLearn' in data) || (data.whatYouWillLearn is string && data.whatYouWillLearn.size() <= 5000)) &&
+             (!('imageUrls' in data) || (data.imageUrls is string && data.imageUrls.size() <= 900000)) &&
+             (!('createdAt' in data) || (data.createdAt is int && data.createdAt >= 0)) &&
+             data.isActive is bool &&
+             data.updatedAt is timestamp && data.updatedAt <= request.time;
+    }
+
+    function isValidEnrollment(data) {
+      return data.authUid is string && data.authUid.size() > 0 && data.authUid.size() <= 128 &&
+             (!('id' in data) || (data.id is int && data.id >= 0)) &&
+             data.username is string && data.username.size() > 0 && data.username.size() <= 100 &&
+             data.userId is string && data.userId.size() > 0 && data.userId.size() <= 64 &&
+             (!('userEmail' in data) || (data.userEmail is string && data.userEmail.size() <= 256)) &&
+             (!('courseId' in data) || data.courseId is int) &&
+             data.courseTitle is string && data.courseTitle.size() > 0 && data.courseTitle.size() <= 200 &&
+             data.price is string && data.price.size() > 0 && data.price.size() <= 64 &&
+             data.paymentMethod is string && data.paymentMethod.size() > 0 && data.paymentMethod.size() <= 64 &&
+             (!('transactionId' in data) || (data.transactionId is string && data.transactionId.size() <= 128)) &&
+             data.enrolledAt is int && data.enrolledAt >= 0 &&
+             data.status in ['Pending', 'Accepted', 'Rejected'] &&
+             (!('receiptImage' in data) || (data.receiptImage is string && data.receiptImage.size() <= 700000)) &&
+             data.updatedAt is timestamp && data.updatedAt <= request.time;
+    }
+
+    function isValidReview(data) {
+      return data.authUid is string && data.authUid.size() > 0 && data.authUid.size() <= 128 &&
+             (!('id' in data) || data.id is int) &&
+             data.courseId is string && data.courseId.size() > 0 && data.courseId.size() <= 128 &&
+             data.authorName is string && data.authorName.size() > 0 && data.authorName.size() <= 100 &&
+             (!('role' in data) || (data.role is string && data.role.size() <= 64)) &&
+             data.rating is number && data.rating >= 1 && data.rating <= 5 &&
+             data.comment is string && data.comment.size() > 0 && data.comment.size() <= 2000 &&
+             data.timestamp is int && data.timestamp >= 0 &&
+             data.createdAt is timestamp && data.createdAt <= request.time;
+    }
+
+    function isValidPromoCode(data) {
+      return data.code is string && data.code.size() > 0 && data.code.size() <= 64 &&
+             data.discountType in ['PERCENT', 'FIXED'] &&
+             data.discountValue is number && data.discountValue > 0 && data.discountValue <= 1000000 &&
+             data.maxTotalUses is int && data.maxTotalUses >= 1 &&
+             data.currentUses is int && data.currentUses >= 0 && data.currentUses <= data.maxTotalUses &&
+             data.active is bool &&
+             data.usedBy is list && data.usedBy.size() <= 10000 &&
+             (data.usedBy.size() == 0 || data.usedBy[0] is string) &&
+             data.createdAt is int && data.createdAt >= 0 &&
+             (!('expiresAt' in data) || (data.expiresAt is int && data.expiresAt >= 0)) &&
+             data.updatedAt is timestamp && data.updatedAt <= request.time;
+    }
+
+    function isValidCourseRequest(data) {
+      return data.authUid is string && data.authUid.size() > 0 && data.authUid.size() <= 128 &&
+             data.id is string && data.id.size() > 0 && data.id.size() <= 128 &&
+             data.username is string && data.username.size() > 0 && data.username.size() <= 100 &&
+             (!('username_lowercase' in data) || (data.username_lowercase is string && data.username_lowercase.size() <= 100)) &&
+             data.userId is string && data.userId.size() > 0 && data.userId.size() <= 64 &&
+             (!('userEmail' in data) || (data.userEmail is string && data.userEmail.size() <= 256)) &&
+             data.requestedTitle is string && data.requestedTitle.size() > 0 && data.requestedTitle.size() <= 200 &&
+             (!('details' in data) || (data.details is string && data.details.size() <= 3000)) &&
+             data.preferredLevel is string && data.preferredLevel.size() > 0 && data.preferredLevel.size() <= 64 &&
+             data.status is string && data.status.size() > 0 && data.status.size() <= 64 &&
+             data.createdAt is int && data.createdAt >= 0 &&
+             (!('adminNotes' in data) || (data.adminNotes is string && data.adminNotes.size() <= 1000)) &&
+             data.updatedAt is timestamp && data.updatedAt <= request.time;
+    }
+
+    function isValidAppUpdate(data) {
+      return data.versionName is string && data.versionName.size() > 0 && data.versionName.size() <= 32 &&
+             data.versionCode is int && data.versionCode >= 1 &&
+             data.title is string && data.title.size() > 0 && data.title.size() <= 150 &&
+             data.releaseNotes is string && data.releaseNotes.size() <= 3000 &&
+             data.releaseUrl is string && data.releaseUrl.size() > 0 && data.releaseUrl.size() <= 500 &&
+             data.timestamp is int && data.timestamp >= 0 &&
+             data.updatedAt is timestamp && data.updatedAt <= request.time;
+    }
+
+    function isValidOtpRecord(data) {
+      return data.authUid is string && data.authUid.size() > 0 && data.authUid.size() <= 128 &&
+             data.email is string && data.email.size() > 0 && data.email.size() <= 256 &&
+             data.username is string && data.username.size() > 0 && data.username.size() <= 100 &&
+             data.otpCode is string && data.otpCode.size() == 6 &&
+             data.createdAt is int && data.createdAt >= 0 &&
+             data.expiresAt is int && data.expiresAt >= data.createdAt &&
+             data.verified is bool &&
+             data.used is bool &&
+             (!('usedAt' in data) || (data.usedAt is int && data.usedAt >= 0)) &&
+             data.attempts is int && data.attempts >= 0 && data.attempts <= 10 &&
+             (!('sentViaBrevo' in data) || data.sentViaBrevo is bool);
+    }
+
+    function isValidCoachMessage(data, expectedUid) {
+      return data.id is string && isValidId(data.id) &&
+             data.authUid is string && data.authUid == expectedUid &&
+             data.sender in ['USER', 'COACH'] &&
+             data.text is string && data.text.size() > 0 && data.text.size() <= 50000 &&
+             data.timestamp is int && data.timestamp >= 0 &&
+             data.createdAt is timestamp && data.createdAt <= request.time &&
+             data.updatedAt is timestamp && data.updatedAt <= request.time;
+    }
+
+    // --- COLLECTION RULES ---
+
+    // 1. Users (PII isolated to owning Google account or verified Admin)
+    match /users/{userId} {
+      allow get: if isSignedIn() && isValidId(userId) && (isAdmin() || existing().authUid == request.auth.uid);
+      allow list: if isSignedIn() && (isAdmin() || existing().authUid == request.auth.uid);
+
+      allow create: if isSignedIn() &&
+                       isValidId(userId) &&
+                       isValidUser(incoming()) &&
+                       incoming().keys().hasAll(['authUid', 'username', 'userId', 'email', 'isAdmin', 'createdAt', 'updatedAt']) &&
+                       incoming().keys().hasOnly(['authUid', 'username', 'passwordHash', 'userId', 'email', 'email_lowercase', 'isAdmin', 'createdAt', 'isEmailVerified', 'isAccountDisabled', 'lastReminderAt', 'interests', 'grindField', 'experienceLevel', 'hasCompletedOnboarding', 'deletionRequestedAt', 'deletionGraceEndsAt', 'deletionEmailsSentDays', 'lastDeletionEmailSentAt', 'updatedAt']) &&
+                       incoming().authUid == request.auth.uid &&
+                       (
+                         isAdmin() ||
+                         (
+                           incoming().isAdmin == false &&
+                           incoming().email.lower() != 'junaidallied6@gmail.com'
+                         )
+                       );
+
+      allow update: if isSignedIn() &&
+                       isValidId(userId) &&
+                       isValidUser(incoming()) &&
+                       incoming().keys().hasOnly(['authUid', 'username', 'passwordHash', 'userId', 'email', 'email_lowercase', 'isAdmin', 'createdAt', 'isEmailVerified', 'isAccountDisabled', 'lastReminderAt', 'interests', 'grindField', 'experienceLevel', 'hasCompletedOnboarding', 'deletionRequestedAt', 'deletionGraceEndsAt', 'deletionEmailsSentDays', 'lastDeletionEmailSentAt', 'updatedAt']) &&
+                       (
+                         (
+                           isAdmin() &&
+                           (
+                             !isMasterOwnerUserDoc(existing()) ||
+                             (
+                               incoming().isAdmin == true &&
+                               (!('deletionRequestedAt' in incoming()) || incoming().deletionRequestedAt == 0)
+                             )
+                           )
+                         ) ||
+                         (
+                           existing().authUid == request.auth.uid &&
+                           !isMasterOwnerUserDoc(existing()) &&
+                           incoming().authUid == existing().authUid &&
+                           incoming().isAdmin == false &&
+                           incoming().email.lower() != 'junaidallied6@gmail.com' &&
+                           incoming().diff(existing()).affectedKeys().hasOnly(['username', 'passwordHash', 'userId', 'email', 'email_lowercase', 'isAdmin', 'createdAt', 'isEmailVerified', 'isAccountDisabled', 'lastReminderAt', 'interests', 'grindField', 'experienceLevel', 'hasCompletedOnboarding', 'updatedAt'])
+                         )
+                       );
+
+      allow delete: if isSignedIn() &&
+                       isValidId(userId) &&
+                       !isMasterOwnerUserDoc(existing()) &&
+                       (isAdmin() || existing().authUid == request.auth.uid);
+    }
+
+    // 2. Courses (Publicly readable to authenticated learners; Admin-only mutations)
+    match /courses/{courseId} {
+      allow get: if isSignedIn() && isValidId(courseId);
+      allow list: if isSignedIn();
+
+      allow create: if isAdmin() &&
+                       isValidId(courseId) &&
+                       isValidCourse(incoming()) &&
+                       incoming().keys().hasAll(['id', 'title', 'category', 'price', 'isActive', 'updatedAt']) &&
+                       incoming().keys().hasOnly(['id', 'title', 'category', 'subtitle', 'description', 'instructor', 'duration', 'level', 'price', 'originalPrice', 'rating', 'reviewCount', 'enrolledStudents', 'colorHex', 'drawableName', 'accessUrl', 'summary', 'objectives', 'whatYouWillLearn', 'imageUrls', 'createdAt', 'isActive', 'updatedAt']);
+
+      allow update: if isAdmin() &&
+                       isValidId(courseId) &&
+                       isValidCourse(incoming()) &&
+                       incoming().id == existing().id &&
+                       incoming().keys().hasOnly(['id', 'title', 'category', 'subtitle', 'description', 'instructor', 'duration', 'level', 'price', 'originalPrice', 'rating', 'reviewCount', 'enrolledStudents', 'colorHex', 'drawableName', 'accessUrl', 'summary', 'objectives', 'whatYouWillLearn', 'imageUrls', 'createdAt', 'isActive', 'updatedAt']);
+
+      allow delete: if isAdmin() && isValidId(courseId);
+    }
+
+    // 3. Enrollments (Isolated to owning student or Admin; status transitions gated)
+    match /enrollments/{enrollmentId} {
+      allow get: if isSignedIn() && isValidId(enrollmentId) && (isAdmin() || existing().authUid == request.auth.uid);
+      allow list: if isSignedIn() && (isAdmin() || existing().authUid == request.auth.uid);
+
+      allow create: if isSignedIn() &&
+                       isValidId(enrollmentId) &&
+                       isValidEnrollment(incoming()) &&
+                       incoming().keys().hasAll(['authUid', 'username', 'userId', 'courseTitle', 'price', 'paymentMethod', 'enrolledAt', 'status', 'updatedAt']) &&
+                       incoming().keys().hasOnly(['authUid', 'id', 'username', 'userId', 'userEmail', 'courseId', 'courseTitle', 'price', 'paymentMethod', 'transactionId', 'enrolledAt', 'status', 'receiptImage', 'updatedAt']) &&
+                       incoming().authUid == request.auth.uid &&
+                       (isAdmin() || incoming().status == 'Pending');
+
+      allow update: if isSignedIn() &&
+                       isValidId(enrollmentId) &&
+                       isValidEnrollment(incoming()) &&
+                       incoming().keys().hasOnly(['authUid', 'id', 'username', 'userId', 'userEmail', 'courseId', 'courseTitle', 'price', 'paymentMethod', 'transactionId', 'enrolledAt', 'status', 'receiptImage', 'updatedAt']) &&
+                       (
+                         isAdmin() ||
+                         (
+                           existing().authUid == request.auth.uid &&
+                           incoming().authUid == existing().authUid &&
+                           existing().status == 'Pending' &&
+                           incoming().status == 'Pending' &&
+                           incoming().diff(existing()).affectedKeys().hasOnly(['id', 'username', 'userId', 'userEmail', 'courseId', 'courseTitle', 'price', 'paymentMethod', 'transactionId', 'enrolledAt', 'receiptImage', 'updatedAt'])
+                         )
+                       );
+
+      allow delete: if isAdmin() && isValidId(enrollmentId);
+    }
+
+    // 4. Reviews (Readable by signed-in learners; author/admin-controlled mutations)
+    match /reviews/{reviewId} {
+      allow get: if isSignedIn() && isValidId(reviewId);
+      allow list: if isSignedIn();
+
+      allow create: if isSignedIn() &&
+                       isValidId(reviewId) &&
+                       isValidReview(incoming()) &&
+                       incoming().keys().hasAll(['authUid', 'courseId', 'authorName', 'rating', 'comment', 'timestamp', 'createdAt']) &&
+                       incoming().keys().hasOnly(['authUid', 'id', 'courseId', 'authorName', 'role', 'rating', 'comment', 'timestamp', 'createdAt']) &&
+                       incoming().authUid == request.auth.uid;
+
+      allow update: if isSignedIn() &&
+                       isValidId(reviewId) &&
+                       isValidReview(incoming()) &&
+                       incoming().keys().hasOnly(['authUid', 'id', 'courseId', 'authorName', 'role', 'rating', 'comment', 'timestamp', 'createdAt']) &&
+                       (
+                         isAdmin() ||
+                         (
+                           existing().authUid == request.auth.uid &&
+                           incoming().authUid == existing().authUid &&
+                           incoming().createdAt == existing().createdAt &&
+                           incoming().diff(existing()).affectedKeys().hasOnly(['rating', 'comment'])
+                         )
+                       );
+
+      allow delete: if isSignedIn() && isValidId(reviewId) && (isAdmin() || existing().authUid == request.auth.uid);
+    }
+
+    // 5. Promo Codes (Individual lookup by signed-in learners; admin management; constrained redemption update)
+    match /promo_codes/{promoCode} {
+      allow get: if isSignedIn() && isValidId(promoCode);
+      allow list: if isAdmin();
+
+      allow create: if isAdmin() &&
+                       isValidId(promoCode) &&
+                       isValidPromoCode(incoming()) &&
+                       incoming().keys().hasAll(['code', 'discountType', 'discountValue', 'maxTotalUses', 'currentUses', 'active', 'usedBy', 'createdAt', 'updatedAt']) &&
+                       incoming().keys().hasOnly(['code', 'discountType', 'discountValue', 'maxTotalUses', 'currentUses', 'active', 'usedBy', 'createdAt', 'expiresAt', 'updatedAt']);
+
+      allow update: if isSignedIn() &&
+                       isValidId(promoCode) &&
+                       isValidPromoCode(incoming()) &&
+                       incoming().keys().hasOnly(['code', 'discountType', 'discountValue', 'maxTotalUses', 'currentUses', 'active', 'usedBy', 'createdAt', 'expiresAt', 'updatedAt']) &&
+                       (
+                         isAdmin() ||
+                         (
+                           existing().active == true &&
+                           existing().currentUses < existing().maxTotalUses &&
+                           incoming().currentUses == existing().currentUses + 1 &&
+                           incoming().usedBy.size() >= existing().usedBy.size() &&
+                           incoming().usedBy.size() <= existing().usedBy.size() + 1 &&
+                           incoming().diff(existing()).affectedKeys().hasOnly(['currentUses', 'usedBy'])
+                         )
+                       );
+
+      allow delete: if isAdmin() && isValidId(promoCode);
+    }
+
+    // 6. Course Requests (Isolated to owning learner or Admin)
+    match /course_requests/{requestId} {
+      allow get: if isSignedIn() && isValidId(requestId) && (isAdmin() || existing().authUid == request.auth.uid);
+      allow list: if isSignedIn() && (isAdmin() || existing().authUid == request.auth.uid);
+
+      allow create: if isSignedIn() &&
+                       isValidId(requestId) &&
+                       isValidCourseRequest(incoming()) &&
+                       incoming().keys().hasAll(['authUid', 'id', 'username', 'userId', 'requestedTitle', 'preferredLevel', 'status', 'createdAt', 'updatedAt']) &&
+                       incoming().keys().hasOnly(['authUid', 'id', 'username', 'username_lowercase', 'userId', 'userEmail', 'requestedTitle', 'details', 'preferredLevel', 'status', 'createdAt', 'adminNotes', 'updatedAt']) &&
+                       incoming().authUid == request.auth.uid &&
+                       (isAdmin() || incoming().status == 'Under Review');
+
+      allow update: if isSignedIn() &&
+                       isValidId(requestId) &&
+                       isValidCourseRequest(incoming()) &&
+                       incoming().keys().hasOnly(['authUid', 'id', 'username', 'username_lowercase', 'userId', 'userEmail', 'requestedTitle', 'details', 'preferredLevel', 'status', 'createdAt', 'adminNotes', 'updatedAt']) &&
+                       (
+                         isAdmin() ||
+                         (
+                           existing().authUid == request.auth.uid &&
+                           incoming().authUid == existing().authUid &&
+                           existing().status == 'Under Review' &&
+                           incoming().status == 'Under Review' &&
+                           incoming().adminNotes == existing().adminNotes &&
+                           incoming().createdAt == existing().createdAt &&
+                           incoming().diff(existing()).affectedKeys().hasOnly(['requestedTitle', 'details', 'preferredLevel', 'updatedAt'])
+                         )
+                       );
+
+      allow delete: if isSignedIn() && isValidId(requestId) && (isAdmin() || existing().authUid == request.auth.uid);
+    }
+
+    // 7. App Updates (Readable by signed-in learners; Admin-only writes)
+    match /app_updates/{updateId} {
+      allow get: if isSignedIn() && isValidId(updateId);
+      allow list: if isSignedIn();
+
+      allow create, update: if isAdmin() &&
+                               isValidId(updateId) &&
+                               isValidAppUpdate(incoming()) &&
+                               incoming().keys().hasAll(['versionName', 'versionCode', 'title', 'releaseNotes', 'releaseUrl', 'timestamp', 'updatedAt']) &&
+                               incoming().keys().hasOnly(['versionName', 'versionCode', 'title', 'releaseNotes', 'releaseUrl', 'timestamp', 'updatedAt']);
+
+      allow delete: if isAdmin() && isValidId(updateId);
+    }
+
+    // 8. Password Reset OTPs (Owner/Admin isolated)
+    match /password_reset_otps/{emailKey} {
+      allow get: if isSignedIn() && isValidId(emailKey) && (isAdmin() || existing().authUid == request.auth.uid);
+      allow list: if isSignedIn() && (isAdmin() || existing().authUid == request.auth.uid);
+
+      allow create: if isSignedIn() &&
+                       isValidId(emailKey) &&
+                       isValidOtpRecord(incoming()) &&
+                       incoming().keys().hasAll(['authUid', 'email', 'username', 'otpCode', 'createdAt', 'expiresAt', 'verified', 'used', 'attempts']) &&
+                       incoming().keys().hasOnly(['authUid', 'email', 'username', 'otpCode', 'createdAt', 'expiresAt', 'verified', 'used', 'usedAt', 'attempts', 'sentViaBrevo']) &&
+                       incoming().authUid == request.auth.uid &&
+                       incoming().verified == false &&
+                       incoming().used == false &&
+                       incoming().attempts == 0;
+
+      allow update: if isSignedIn() &&
+                       isValidId(emailKey) &&
+                       isValidOtpRecord(incoming()) &&
+                       incoming().keys().hasOnly(['authUid', 'email', 'username', 'otpCode', 'createdAt', 'expiresAt', 'verified', 'used', 'usedAt', 'attempts', 'sentViaBrevo']) &&
+                       (
+                         isAdmin() ||
+                         (
+                           existing().authUid == request.auth.uid &&
+                           incoming().authUid == existing().authUid &&
+                           incoming().email == existing().email &&
+                           incoming().otpCode == existing().otpCode &&
+                           incoming().createdAt == existing().createdAt &&
+                           incoming().diff(existing()).affectedKeys().hasOnly(['attempts', 'verified', 'used', 'usedAt'])
+                         )
+                       );
+
+      allow delete: if isAdmin() && isValidId(emailKey);
+    }
+
+    // 9. Email Verification OTPs (Owner/Admin isolated)
+    match /email_verification_otps/{emailKey} {
+      allow get: if isSignedIn() && isValidId(emailKey) && (isAdmin() || existing().authUid == request.auth.uid);
+      allow list: if isSignedIn() && (isAdmin() || existing().authUid == request.auth.uid);
+
+      allow create: if isSignedIn() &&
+                       isValidId(emailKey) &&
+                       isValidOtpRecord(incoming()) &&
+                       incoming().keys().hasAll(['authUid', 'email', 'username', 'otpCode', 'createdAt', 'expiresAt', 'verified', 'used', 'attempts']) &&
+                       incoming().keys().hasOnly(['authUid', 'email', 'username', 'otpCode', 'createdAt', 'expiresAt', 'verified', 'used', 'usedAt', 'attempts', 'sentViaBrevo']) &&
+                       incoming().authUid == request.auth.uid &&
+                       incoming().verified == false &&
+                       incoming().used == false &&
+                       incoming().attempts == 0;
+
+      allow update: if isSignedIn() &&
+                       isValidId(emailKey) &&
+                       isValidOtpRecord(incoming()) &&
+                       incoming().keys().hasOnly(['authUid', 'email', 'username', 'otpCode', 'createdAt', 'expiresAt', 'verified', 'used', 'usedAt', 'attempts', 'sentViaBrevo']) &&
+                       (
+                         isAdmin() ||
+                         (
+                           existing().authUid == request.auth.uid &&
+                           incoming().authUid == existing().authUid &&
+                           incoming().email == existing().email &&
+                           incoming().otpCode == existing().otpCode &&
+                           incoming().createdAt == existing().createdAt &&
+                           incoming().diff(existing()).affectedKeys().hasOnly(['attempts', 'verified', 'used', 'usedAt'])
+                         )
+                       );
+
+      allow delete: if isAdmin() && isValidId(emailKey);
+    }
+
+    // 10. Legacy Admins Lookup Registry (Locked down: only Google Master Owner Admin is recognized)
+    match /admins/{adminUid} {
+      allow read, write: if false;
+    }
+
+    // 11. AI Study Coach Chat History (Strictly private per authenticated user)
+    match /coach_chats/{userId} {
+      allow read, write: if false;
+
+      match /messages/{messageId} {
+        allow get: if isSignedIn() && request.auth.uid == userId && isValidId(messageId);
+        allow list: if isSignedIn() && request.auth.uid == userId;
+
+        allow create: if isSignedIn() &&
+                         request.auth.uid == userId &&
+                         isValidId(messageId) &&
+                         incoming().id == messageId &&
+                         incoming().keys().hasAll(['id', 'authUid', 'sender', 'text', 'timestamp', 'createdAt', 'updatedAt']) &&
+                         incoming().keys().hasOnly(['id', 'authUid', 'sender', 'text', 'timestamp', 'createdAt', 'updatedAt']) &&
+                         isValidCoachMessage(incoming(), request.auth.uid);
+
+        allow update: if isSignedIn() &&
+                         request.auth.uid == userId &&
+                         isValidId(messageId) &&
+                         incoming().id == existing().id &&
+                         incoming().authUid == existing().authUid &&
+                         incoming().createdAt == existing().createdAt &&
+                         incoming().keys().hasOnly(['id', 'authUid', 'sender', 'text', 'timestamp', 'createdAt', 'updatedAt']) &&
+                         isValidCoachMessage(incoming(), request.auth.uid);
+
+        allow delete: if isSignedIn() &&
+                         request.auth.uid == userId &&
+                         isValidId(messageId);
+      }
+    }
+  }
+}
