@@ -1,4 +1,4 @@
-name: Notify Users on APK Release
+name: Release Update & Push Notification
 
 on:
   release:
@@ -6,11 +6,13 @@ on:
   workflow_dispatch:
     inputs:
       version_tag:
-        description: "Version tag (e.g. v1.0.3). Leave blank to read from app/build.gradle.kts"
-        required: false
+        description: "Release tag & versionName (e.g. v1.0.3 or v1.0.4)"
+        required: true
+        default: "v1.0.4"
       version_code:
-        description: "Numeric versionCode (e.g. 4). Leave blank to read from app/build.gradle.kts"
-        required: false
+        description: "Numeric versionCode (must be higher than installed Build, e.g. 5)"
+        required: true
+        default: "5"
       title:
         description: "Notification headline"
         required: false
@@ -19,12 +21,99 @@ on:
         description: "Release changelog notes"
         required: false
         default: "A new version of CourseHub is ready to download."
-      release_url:
-        description: "Direct APK or GitHub Release URL"
+      build_apk:
+        description: "Build & attach APK (requires DEBUG_KEYSTORE_BASE64 secret)"
+        type: boolean
         required: false
+        default: false
+
+permissions:
+  contents: write
 
 jobs:
+  build-and-publish-release:
+    if: github.event_name == 'workflow_dispatch' && inputs.build_apk == true
+    runs-on: ubuntu-latest
+    outputs:
+      version_tag: ${{ steps.meta.outputs.version_tag }}
+      version_code: ${{ steps.meta.outputs.version_code }}
+      apk_url: ${{ steps.publish.outputs.apk_url }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: "temurin"
+          java-version: "21"
+
+      - name: Prepare debug keystore & version metadata
+        id: meta
+        env:
+          DEBUG_KEYSTORE_BASE64: ${{ secrets.DEBUG_KEYSTORE_BASE64 }}
+          BREVO_API_KEY: ${{ secrets.BREVO_API_KEY }}
+          BREVO_SENDER_EMAIL: ${{ secrets.BREVO_SENDER_EMAIL }}
+          INPUT_TAG: ${{ github.event.inputs.version_tag }}
+          INPUT_CODE: ${{ github.event.inputs.version_code }}
+        run: |
+          if [ -z "$DEBUG_KEYSTORE_BASE64" ]; then
+            echo "::error::DEBUG_KEYSTORE_BASE64 secret is empty. Uncheck build_apk to send push notifications without building an APK."
+            exit 1
+          fi
+          echo "$DEBUG_KEYSTORE_BASE64" | tr -d '[:space:]' | base64 -d > debug.keystore
+
+          if [ -n "$BREVO_API_KEY" ]; then
+            {
+              echo "BREVO_API_KEY=$BREVO_API_KEY"
+              echo "BREVO_SENDER_EMAIL=${BREVO_SENDER_EMAIL:-junaidallied6@gmail.com}"
+            } > .env
+          fi
+
+          TAG_TRIMMED="$(echo "$INPUT_TAG" | xargs)"
+          CODE_TRIMMED="$(echo "$INPUT_CODE" | xargs)"
+          VERSION_NAME="${TAG_TRIMMED#v}"
+
+          node - "$CODE_TRIMMED" "$VERSION_NAME" <<'EOF'
+          const fs = require("node:fs");
+          const [code, verName] = process.argv.slice(2);
+          let gradle = fs.readFileSync("app/build.gradle.kts", "utf8");
+          gradle = gradle.replace(/versionCode\s*=\s*\d+/, `versionCode = ${parseInt(code, 10)}`);
+          gradle = gradle.replace(/versionName\s*=\s*"[^"]+"/, `versionName = "${verName}"`);
+          fs.writeFileSync("app/build.gradle.kts", gradle);
+          EOF
+
+          echo "version_tag=$TAG_TRIMMED" >> "$GITHUB_OUTPUT"
+          echo "version_code=$CODE_TRIMMED" >> "$GITHUB_OUTPUT"
+
+      - name: Accept Android SDK licenses
+        run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses >/dev/null 2>&1 || true
+
+      - name: Build CourseHub APK
+        run: |
+          chmod +x gradlew
+          ./gradlew :app:assembleDebug --no-daemon
+          cp app/build/outputs/apk/debug/app-debug.apk CourseHub.apk
+
+      - name: Create or update GitHub Release with CourseHub.apk
+        id: publish
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ steps.meta.outputs.version_tag }}
+          TITLE: ${{ github.event.inputs.title }}
+          NOTES: ${{ github.event.inputs.release_notes }}
+        run: |
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" CourseHub.apk --clobber
+          else
+            gh release create "$TAG" CourseHub.apk --title "$TAG - $TITLE" --notes "$NOTES"
+          fi
+          APK_URL="https://github.com/${GITHUB_REPOSITORY}/releases/download/${TAG}/CourseHub.apk"
+          echo "apk_url=$APK_URL" >> "$GITHUB_OUTPUT"
+
   notify-app-update:
+    needs: [build-and-publish-release]
+    if: ${{ !cancelled() && (github.event_name == 'release' || (github.event_name == 'workflow_dispatch' && (!inputs.build_apk || needs.build-and-publish-release.result == 'success'))) }}
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -47,11 +136,11 @@ jobs:
           RELEASE_BODY: ${{ github.event.release.body }}
           RELEASE_HTML_URL: ${{ github.event.release.html_url }}
           RELEASE_ASSETS_JSON: ${{ toJson(github.event.release.assets) }}
-          INPUT_VERSION_TAG: ${{ github.event.inputs.version_tag }}
-          INPUT_VERSION_CODE: ${{ github.event.inputs.version_code }}
+          INPUT_VERSION_TAG: ${{ needs.build-and-publish-release.outputs.version_tag || github.event.inputs.version_tag }}
+          INPUT_VERSION_CODE: ${{ needs.build-and-publish-release.outputs.version_code || github.event.inputs.version_code }}
           INPUT_TITLE: ${{ github.event.inputs.title }}
           INPUT_RELEASE_NOTES: ${{ github.event.inputs.release_notes }}
-          INPUT_RELEASE_URL: ${{ github.event.inputs.release_url }}
+          INPUT_RELEASE_URL: ${{ needs.build-and-publish-release.outputs.apk_url }}
         run: |
           node - <<'EOF'
           const fs = require("node:fs");
@@ -103,7 +192,7 @@ jobs:
             "A new version of CourseHub has been released. Tap to download the latest APK."
           ).slice(0, 3000);
 
-          const defaultUrl = "https://github.com/muhammad-junaid-ags-developer/CourseHub/releases";
+          const defaultUrl = `https://github.com/${process.env.GITHUB_REPOSITORY || "muhammad-junaid-ags-developer/CourseHub"}/releases`;
           const releaseUrl = (
             (process.env.INPUT_RELEASE_URL || "").trim() ||
             (apkAsset?.browser_download_url || "").trim() ||
@@ -119,7 +208,6 @@ jobs:
           const db = getFirestore(app, DATABASE_ID);
 
           (async () => {
-            // 1. Update Firestore so offline-to-online WorkManager & in-app dialog stay in sync
             await db.collection("app_updates").doc("latest").set(
               {
                 versionName,
@@ -133,7 +221,6 @@ jobs:
               { merge: true }
             );
 
-            // 2. Send real-time high-priority FCM data push to all subscribed devices
             const messageId = await getMessaging(app).send({
               topic: "app_updates",
               android: {

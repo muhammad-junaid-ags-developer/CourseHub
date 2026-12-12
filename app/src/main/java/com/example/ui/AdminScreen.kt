@@ -2657,7 +2657,7 @@ fun AdminAppReleasesSection(
             OutlinedTextField(
               value = versionTag,
               onValueChange = { versionTag = it },
-              label = { Text("Version Tag (e.g. v1.0.2)") },
+              label = { Text("Version Tag (e.g. $suggestedNextTag)") },
               modifier = Modifier.weight(1.3f).testTag("input_release_version_tag"),
               singleLine = true,
               colors = OutlinedTextFieldDefaults.colors(
@@ -2673,7 +2673,7 @@ fun AdminAppReleasesSection(
             OutlinedTextField(
               value = versionCodeStr,
               onValueChange = { versionCodeStr = it.filter { ch -> ch.isDigit() } },
-              label = { Text("Code (e.g. 3)") },
+              label = { Text("Code (e.g. $suggestedNextCode)") },
               modifier = Modifier.weight(0.7f).testTag("input_release_version_code"),
               singleLine = true,
               colors = OutlinedTextFieldDefaults.colors(
@@ -2745,7 +2745,7 @@ fun AdminAppReleasesSection(
               }
 
               isBroadcasting = true
-              val targetCode = versionCodeStr.toIntOrNull() ?: 3
+              val targetCode = versionCodeStr.toIntOrNull() ?: suggestedNextCode
               coroutineScope.launch {
                 val ok = com.example.data.FirebaseFirestoreService.broadcastAppUpdate(
                   versionName = versionTag.trim(),

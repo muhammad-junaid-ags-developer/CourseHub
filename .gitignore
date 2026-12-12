@@ -21,5 +21,6 @@ debug.keystore.base64
 .freebuff
 .build-outputs
 *.zip
+*.apk
 public/assets/aistudio/*.zip
 *-debug.log
