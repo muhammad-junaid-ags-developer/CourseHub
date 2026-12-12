@@ -1,6 +1,10 @@
 name: Release Update & Push Notification
 
 on:
+  push:
+    branches: [main, master]
+    paths:
+      - "app/build.gradle.kts"
   release:
     types: [published]
   workflow_dispatch:
@@ -31,8 +35,60 @@ permissions:
   contents: write
 
 jobs:
+  detect-auto-release:
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    outputs:
+      should_auto_release: ${{ steps.check.outputs.should_auto_release }}
+      has_keystore: ${{ steps.check.outputs.has_keystore }}
+      version_tag: ${{ steps.check.outputs.version_tag }}
+      version_code: ${{ steps.check.outputs.version_code }}
+    steps:
+      - name: Checkout repository history
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+
+      - name: Check if versionCode increased
+        id: check
+        env:
+          DEBUG_KEYSTORE_BASE64: ${{ secrets.DEBUG_KEYSTORE_BASE64 }}
+        run: |
+          node - <<'EOF'
+          const fs = require("node:fs");
+          const { execSync } = require("node:child_process");
+
+          const current = fs.readFileSync("app/build.gradle.kts", "utf8");
+          const newCode = parseInt((current.match(/versionCode\s*=\s*(\d+)/) || [])[1] || "0", 10);
+          const newName = (current.match(/versionName\s*=\s*"([^"]+)"/) || [])[1] || "1.0.0";
+
+          let oldCode = 0;
+          try {
+            const prev = execSync("git show HEAD~1:app/build.gradle.kts", { encoding: "utf8" });
+            oldCode = parseInt((prev.match(/versionCode\s*=\s*(\d+)/) || [])[1] || "0", 10);
+          } catch (_) {
+            oldCode = 0;
+          }
+
+          const shouldRelease = oldCode > 0 && newCode > oldCode;
+          const hasKeystore = Boolean((process.env.DEBUG_KEYSTORE_BASE64 || "").trim());
+
+          const out = process.env.GITHUB_OUTPUT;
+          fs.appendFileSync(out, `should_auto_release=${shouldRelease}\n`);
+          fs.appendFileSync(out, `has_keystore=${hasKeystore}\n`);
+          fs.appendFileSync(out, `version_tag=v${newName.replace(/^v/, "")}\n`);
+          fs.appendFileSync(out, `version_code=${newCode}\n`);
+
+          if (shouldRelease && !hasKeystore) {
+            console.log(`Detected version bump (${oldCode} -> ${newCode}), skipping auto APK build because DEBUG_KEYSTORE_BASE64 secret is not configured.`);
+          } else {
+            console.log(`versionCode ${oldCode} -> ${newCode} (should_auto_release=${shouldRelease}, has_keystore=${hasKeystore})`);
+          }
+          EOF
+
   build-and-publish-release:
-    if: github.event_name == 'workflow_dispatch' && inputs.build_apk == true
+    needs: [detect-auto-release]
+    if: ${{ !cancelled() && ((github.event_name == 'workflow_dispatch' && inputs.build_apk == true) || (github.event_name == 'push' && needs.detect-auto-release.outputs.should_auto_release == 'true' && needs.detect-auto-release.outputs.has_keystore == 'true')) }}
     runs-on: ubuntu-latest
     outputs:
       version_tag: ${{ steps.meta.outputs.version_tag }}
@@ -51,11 +107,14 @@ jobs:
       - name: Prepare debug keystore & version metadata
         id: meta
         env:
+          EVENT_NAME: ${{ github.event_name }}
           DEBUG_KEYSTORE_BASE64: ${{ secrets.DEBUG_KEYSTORE_BASE64 }}
           BREVO_API_KEY: ${{ secrets.BREVO_API_KEY }}
           BREVO_SENDER_EMAIL: ${{ secrets.BREVO_SENDER_EMAIL }}
           INPUT_TAG: ${{ github.event.inputs.version_tag }}
           INPUT_CODE: ${{ github.event.inputs.version_code }}
+          AUTO_TAG: ${{ needs.detect-auto-release.outputs.version_tag }}
+          AUTO_CODE: ${{ needs.detect-auto-release.outputs.version_code }}
         run: |
           if [ -z "$DEBUG_KEYSTORE_BASE64" ]; then
             echo "::error::DEBUG_KEYSTORE_BASE64 secret is empty. Uncheck build_apk to send push notifications without building an APK."
@@ -70,8 +129,13 @@ jobs:
             } > .env
           fi
 
-          TAG_TRIMMED="$(echo "$INPUT_TAG" | xargs)"
-          CODE_TRIMMED="$(echo "$INPUT_CODE" | xargs)"
+          if [ "$EVENT_NAME" = "push" ]; then
+            TAG_TRIMMED="$(echo "$AUTO_TAG" | xargs)"
+            CODE_TRIMMED="$(echo "$AUTO_CODE" | xargs)"
+          else
+            TAG_TRIMMED="$(echo "$INPUT_TAG" | xargs)"
+            CODE_TRIMMED="$(echo "$INPUT_CODE" | xargs)"
+          fi
           VERSION_NAME="${TAG_TRIMMED#v}"
 
           node - "$CODE_TRIMMED" "$VERSION_NAME" <<'EOF'
@@ -100,8 +164,8 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           TAG: ${{ steps.meta.outputs.version_tag }}
-          TITLE: ${{ github.event.inputs.title }}
-          NOTES: ${{ github.event.inputs.release_notes }}
+          TITLE: ${{ github.event.inputs.title || 'CourseHub Update Available' }}
+          NOTES: ${{ github.event.inputs.release_notes || 'A new version of CourseHub has been released with the latest improvements.' }}
         run: |
           if gh release view "$TAG" >/dev/null 2>&1; then
             gh release upload "$TAG" CourseHub.apk --clobber
@@ -112,8 +176,8 @@ jobs:
           echo "apk_url=$APK_URL" >> "$GITHUB_OUTPUT"
 
   notify-app-update:
-    needs: [build-and-publish-release]
-    if: ${{ !cancelled() && (github.event_name == 'release' || (github.event_name == 'workflow_dispatch' && (!inputs.build_apk || needs.build-and-publish-release.result == 'success'))) }}
+    needs: [detect-auto-release, build-and-publish-release]
+    if: ${{ !cancelled() && (github.event_name == 'release' || (github.event_name == 'workflow_dispatch' && (!inputs.build_apk || needs.build-and-publish-release.result == 'success')) || (github.event_name == 'push' && needs.build-and-publish-release.result == 'success')) }}
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository

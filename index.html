@@ -58,7 +58,7 @@
           "ratingCount": "128"
         },
         "downloadUrl": "https://github.com/muhammad-junaid-ags-developer/CourseHub/releases/latest/download/CourseHub.apk",
-        "softwareVersion": "1.0.3",
+        "softwareVersion": "1.0.4",
         "fileSize": "31.9MB",
         "author": {
           "@type": "Person",
@@ -2023,7 +2023,7 @@
         </div>
         <div>
           <span class="logo-title">CourseHub</span>
-          <span class="logo-tag dynamic-app-version">v1.0.3</span>
+          <span class="logo-tag dynamic-app-version">v1.0.4</span>
         </div>
       </a>
 
@@ -2043,7 +2043,7 @@
   <header class="hero">
     <div class="container">
       <div class="pill-badge">
-        <span class="live-dot"></span> <span class="dynamic-hero-version">Android v1.0.3 • 100% Free Access</span>
+        <span class="live-dot"></span> <span class="dynamic-hero-version">Android v1.0.4 • 100% Free Access</span>
       </div>
 
       <h1 class="hero-title">
@@ -2696,7 +2696,7 @@
 
       <div class="modal-badge-row">
         <span class="card-badge badge-green">✓ VERIFIED ANDROID RELEASE</span>
-        <span class="dynamic-modal-version" style="font-family: var(--font-mono); font-size: 11px; color: var(--text-muted);">v1.0.3 • ~32.0 MB</span>
+        <span class="dynamic-modal-version" style="font-family: var(--font-mono); font-size: 11px; color: var(--text-muted);">v1.0.4 • ~32.0 MB</span>
       </div>
 
       <h3 class="modal-title">Get CourseHub for Android</h3>
@@ -2843,7 +2843,7 @@
         const response = await fetch('https://api.github.com/repos/muhammad-junaid-ags-developer/CourseHub/releases/latest');
         if (!response.ok) return;
         const data = await response.json();
-        const tagName = data.tag_name || 'v1.0.3';
+        const tagName = data.tag_name || 'v1.0.4';
         const apkAsset = data.assets && data.assets.find(a => a.name.endsWith('.apk'));
         const sizeMb = apkAsset ? (apkAsset.size / (1024 * 1024)).toFixed(1) + ' MB' : '32.0 MB';
 

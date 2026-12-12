@@ -12,6 +12,11 @@
     <string name="personalization_account_note_middle"> or </string>
     <string name="personalization_account_note_signup">create an account</string>
     <string name="personalization_account_note_suffix"> to save your preferences permanently and avoid any further popups.</string>
+    <string name="splash_logo_cd">CourseHub app logo</string>
+    <string name="splash_app_tagline">Practical tech, design &amp; freelancing courses with real-time cloud sync and an AI Study Coach.</string>
+    <string name="splash_founder_badge">MADE FOR STUDENTS, BY A STUDENT</string>
+    <string name="splash_founder_story">Built independently by Junaid (AGS Developer) to give students a focused, distraction-free space to learn real skills and keep growing.</string>
+    <string name="splash_loading_status">Preparing your learning space…</string>
     <!-- UI Sync Trigger -->
 </resources>
 

@@ -35,6 +35,8 @@ import com.example.ui.AuthScreen
 import com.example.ui.CourseLearningScreen
 import com.example.ui.LandingScreen
 import com.example.ui.PaymentScreen
+import com.example.ui.components.StartupSplashScreen
+import com.example.ui.theme.GlassBackground
 import com.example.ui.theme.MyApplicationTheme
 import com.example.util.AppUpdateScheduler
 import com.example.util.GoogleAuthHelper
@@ -45,6 +47,7 @@ import com.google.firebase.Firebase
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.auth.auth
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
@@ -98,6 +101,15 @@ class MainActivity : ComponentActivity() {
 
         var hasFinishedStartupAuthCheck by remember {
           mutableStateOf(firebaseUser != null || navigationState.userSession != null)
+        }
+
+        var hasCompletedSplashMinimum by remember {
+          mutableStateOf(false)
+        }
+
+        LaunchedEffect(Unit) {
+          delay(1400L)
+          hasCompletedSplashMinimum = true
         }
 
         DisposableEffect(Unit) {
@@ -211,12 +223,23 @@ class MainActivity : ComponentActivity() {
           }
         }
 
-        Surface(modifier = Modifier.fillMaxSize()) {
+        Surface(
+          modifier = Modifier.fillMaxSize(),
+          color = GlassBackground,
+        ) {
+          val isShowingSplash = !hasFinishedStartupAuthCheck || !hasCompletedSplashMinimum
           Crossfade(
-            targetState = navigationState.currentDestination,
-            label = "screen_transition",
-          ) { destination ->
-            when (destination) {
+            targetState = isShowingSplash,
+            label = "startup_splash_transition",
+          ) { showSplash ->
+            if (showSplash) {
+              StartupSplashScreen()
+            } else {
+              Crossfade(
+                targetState = navigationState.currentDestination,
+                label = "screen_transition",
+              ) { destination ->
+                when (destination) {
               is ScreenDestination.Landing -> {
                 LandingScreen(
                   userSession = navigationState.userSession,
@@ -325,6 +348,8 @@ class MainActivity : ComponentActivity() {
                   },
                 )
               }
+            }
+          }
             }
           }
         }
